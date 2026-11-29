@@ -19,4 +19,6 @@ export const site: typeof En = {
     unknownTime: "Ich kenne meine Geburtszeit nicht", optional: "optional", free: "Gratis", locked: "Noch nicht freigeschaltet", unlock: "Freischalten",
     minutes: (n: number) => `${n} Min.`, retake: "Nochmal", you: "Du",
   },
+  /** Share links under public pages (components/share/ShareLinks). */
+  shareLinks: { heading: "Schick es jemandem", share: "Teilen", copy: "Link kopieren", copied: "Kopiert" },
 };

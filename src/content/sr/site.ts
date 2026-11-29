@@ -19,4 +19,6 @@ export const site: typeof En = {
     unknownTime: "Ne znam vreme rođenja", optional: "nije obavezno", free: "Besplatno", locked: "Još nije otključano", unlock: "Otključaj",
     minutes: (n: number) => `${n} min`, retake: "Ponovi", you: "Ti",
   },
+  /** Share links under public pages (components/share/ShareLinks). */
+  shareLinks: { heading: "Pošalji nekome", share: "Podeli", copy: "Kopiraj link", copied: "Kopirano" },
 };

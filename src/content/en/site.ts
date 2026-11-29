@@ -18,4 +18,6 @@ export const site = {
     unknownTime: "I don't know my birth time", optional: "optional", free: "Free", locked: "Not unlocked yet", unlock: "Unlock",
     minutes: (n: number) => `${n} min`, retake: "Retake", you: "You",
   },
+  /** Share links under public pages (components/share/ShareLinks). */
+  shareLinks: { heading: "Send it to someone", share: "Share", copy: "Copy link", copied: "Copied" },
 };

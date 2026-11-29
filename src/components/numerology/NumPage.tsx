@@ -15,6 +15,10 @@ import { DuoCalc, NameReport } from "./PersonalLazy";
 import { DayLink } from "../DayLink";
 import { SectionWidget } from "@/components/sections/Widget";
 import { moonPath } from "@/components/horoscope/art";
+import { ShareLinks } from "@/components/share/ShareLinks";
+
+/** Pages that get share links, by internal path, with the tag the share stats use. */
+const SHARE_PAGES: [RegExp, string][] = [[/^\/numerology\/angel-numbers\/[^/]+\/$/, "angel"], [/^\/sign-compatibility\/[^/]+\/$/, "pair"], [/^\/horoscope-2027\/[^/]+\/$/, "2027"]];
 
 /** Static params for one locale's slug folder (other locales get the "_" placeholder that renders a 404). */
 export function numParams(lang: string, owner: string) {
@@ -91,6 +95,7 @@ export function NumView({ lang, m }: { lang: string; m: NumModel }) {
   const names = Object.fromEntries(Object.entries(C.chars).map(([k, v]) => [k, v.name]));
   const pages = numPaths();
   const ld = numLd(lang, m);
+  const shareTag = m.kind === "article" ? SHARE_PAGES.find(([re]) => re.test(m.path))?.[1] : undefined;
 
   const plain = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v !== "function")) as T;
   const P = { ...C.p3, duo: plain(C.p3.duo), report: plain(C.p3.report) }; const nums = c.nums;
@@ -142,6 +147,7 @@ export function NumView({ lang, m }: { lang: string; m: NumModel }) {
                 {b.list && <ul className="mt-1 space-y-1.5 lg:space-y-3">{b.list.map((q) => <li key={q} className="flex gap-2.5 text-pretty text-[15px] leading-snug text-mist/85 lg:text-[18px] lg:leading-[1.6]"><span aria-hidden className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-gold/80 lg:mt-[12px]" />{q}</li>)}</ul>}
                 {b.table && <DataTable t={b.table} />}
               </section>)}
+          {shareTag && <ShareLinks className={block} path={localizedPath(lang, m.path)} title={m.h1} page={shareTag} L={c.site.shareLinks} />}
           {m.faq.length > 0 && (
             <section className={block} aria-labelledby="faq-h">
               <h2 id="faq-h" className={h2}>{S.faq}</h2>

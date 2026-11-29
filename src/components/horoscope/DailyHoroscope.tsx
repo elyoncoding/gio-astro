@@ -12,6 +12,7 @@ import { numContent } from "@/content/numerology";
 import { DayNumber } from "../numerology/DayNumber";
 import { localizedPath } from "@/lib/i18n-routes";
 import { ZODIAC } from "@/content/zodiac";
+import { ShareLinks } from "../share/ShareLinks";
 
 const pill = "inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/12 bg-white/[0.05] px-3.5 text-[13px] text-mist/90 hover:border-gold/45";
 /** Phone: compact glass card. Desktop: flowing magazine prose with a hairline divider, no box. */
@@ -128,6 +129,8 @@ export function DailyHoroscope({ lang, sign, iso, isToday = false }: { lang: str
               </div>
             </Sec>
           )}
+
+          <ShareLinks className={block} path={isToday ? horoPath(lang, sign) : horoPath(lang, sign, iso)} title={ld.headline} page="daily" L={c.site.shareLinks} />
 
           <section className="rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3.5 lg:mt-12 lg:px-6 lg:py-5">
             <h2 className="h-display text-[1.3rem]! leading-tight!">{U.moodTitle}</h2>
