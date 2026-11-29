@@ -1,0 +1,116 @@
+import type { Sign, Element, Modality } from "@/engine/zodiac";
+import type { Point, AspectType } from "@/engine/astro";
+import type { SignText } from "../en/astro";
+
+export const signs: Record<Sign, SignText> = {
+  aries: { name: "Oven", essence: "iskra, ki vse sproži",
+    sun: "Oživiš, ko lahko ukrepaš prvi in vprašaš pozneje. Pogum, iskrenost in nov začetek so tvoje gorivo.",
+    moon: "Občutki pridejo hitro in hitro odidejo. Pomiriš se z gibanjem, z delom ali tako, da stvar poveš naravnost.",
+    rising: "Ljudje te doživijo kot neposredno, hitro in vročekrvno osebo. Nekoga, ki vstopi že napol odločen.",
+    gifts: "pogum, pobuda, iskrenost", edge: "potrpežljivost in dokončanje začetega" },
+  taurus: { name: "Bik", essence: "trden vrt",
+    sun: "Gradiš življenje, ki je prijetno na otip: zanesljivo, lepo, brez naglice. Ljubezen kažeš z zvestobo.",
+    moon: "Varnost najdeš v rutini, udobju in telesu: dobra hrana, znana roka, dovolj spanca.",
+    rising: "Deluješ mirno, prizemljeno in prijetno za družbo. Ob tebi se ljudje sprostijo.",
+    gifts: "zvestoba, potrpežljivost, čutnost", edge: "prožnost, ko se načrti spremenijo" },
+  gemini: { name: "Dvojčka", essence: "radovedni sel",
+    sun: "Razmišljaš, medtem ko govoriš, in se učiš tako, da poskusiš malo vsega. Raznolikost ti drži luč prižgano.",
+    moon: "Občutke predelaš tako, da jih poimenuješ. Dober pogovor te lahko pomiri bolj kot objem.",
+    rising: "Svet te spozna kot bistro, hitro in zgovorno osebo: tisto, ki postavi še drugo vprašanje.",
+    gifts: "radovednost, duhovitost, prilagodljivost", edge: "ostati ob enem občutku dovolj dolgo, da ga spoznaš" },
+  cancer: { name: "Rak", essence: "oklep, ki varuje, in plima v njem",
+    sun: "Vodiš s skrbjo. Dom, družina in ljudje, ki so tvoja izbira, so središče tvojega sveta.",
+    moon: "Čustva so globoka in si zapomnijo vse. Potrebuješ občutek, da te nekdo potrebuje in da nekdo skrbi tudi zate.",
+    rising: "Ljudje najprej začutijo mehkobo in pozornost; ti pred vsemi opaziš, komu je hladno ali kdo je lačen.",
+    gifts: "skrb, spomin, zvestoba", edge: "povedati, kaj potrebuješ, namesto da upaš, da bo kdo uganil" },
+  leo: { name: "Lev", essence: "toplo sonce sredi sobe",
+    sun: "Tu si, da zasijaš in da drugi zasijejo v tvoji toplini. Ženeta te velikodušnost in ustvarjalni ponos.",
+    moon: "Ljubljeno se počutiš, ko te vidijo in cenijo. Iskren kompliment gre naravnost v srce.",
+    rising: "Prideš s prisotnostjo. Ljudje opazijo tvojo toplino, slog ali smeh, še preden kaj rečeš.",
+    gifts: "velikodušnost, pogum, igrivost", edge: "pustiti drugim v središče pozornosti, ne da bi se ob tem počutil nevidno" },
+  virgo: { name: "Devica", essence: "skrbni zdravilec",
+    sun: "Izboljšaš vse, česar se dotakneš. Ljubiš s koristnostjo, natančnostjo in dobroto, ki se pozna v praksi.",
+    moon: "Občutke pomiriš tako, da jih urediš: seznami, rutine, popravilo kake drobnarije.",
+    rising: "Deluješ premišljeno, skromno in sposobno: kot oseba, ki ima tiho pripravljen načrt.",
+    gifts: "spretnost, predanost, presoja", edge: "biti do sebe tako blag, kot si do drugih" },
+  libra: { name: "Tehtnica", essence: "tehtnica, ki išče ravnovesje",
+    sun: "Privlačijo te lepota, pravičnost in partnerstvo. Vidiš obe strani in želiš, da se vsi počutijo vključene.",
+    moon: "Spor te zamaje; mir, prijaznost in lep prostor te vrnejo k sebi.",
+    rising: "Ljudje te spoznajo kot uglajeno, šarmantno osebo, s katero se je lahko pogovarjati.",
+    gifts: "diplomacija, okus, pravičnost", edge: "izbrati, tudi ko bo kdo morda razočaran" },
+  scorpio: { name: "Škorpijon", essence: "globoka voda, ki preobraža",
+    sun: "Želiš tisto, kar je resnično: pod površjem, vse ali nič. Intenzivnost in zvestoba vodita tvoje življenje.",
+    moon: "Čutiš vse, pokažeš pa malo, dokler ne zaupaš. Izdaja zareže globoko; prava bližina zaceli še globlje.",
+    rising: "Deluješ magnetno, zadržano in pronicljivo. Ljudje čutijo, da jih vidiš.",
+    gifts: "globina, zvestoba, odpornost", edge: "spustiti in zaupati brez preizkušanja" },
+  sagittarius: { name: "Strelec", essence: "lokostrelec, ki meri v obzorje",
+    sun: "Iščeš: smisel, potovanja, resnico in dober smeh. Svoboda je tvoj kisik.",
+    moon: "Razpoloženje ti vrnejo gibanje, optimizem in širok razgled. Ko te ogradijo, te zgrabi nemir.",
+    rising: "Ljudje te spoznajo kot odprto, duhovito osebo, željno pustolovščin: tisto, ki reče „zakaj pa ne?“",
+    gifts: "optimizem, iskrenost, vizija", edge: "zavezanost majhnim, vsakdanjim stvarem" },
+  capricorn: { name: "Kozorog", essence: "plezalec na goro",
+    sun: "Gradiš tisto, kar traja. Odgovornost, ambicija in tih humor te ponesejo daleč.",
+    moon: "Občutke držiš urejene in zase; najvarneje ti je, ko imaš življenje v rokah in ko ti zaupajo.",
+    rising: "Deluješ zbrano, sposobno in malo zadržano: zaupanje vzbudiš na prvi pogled.",
+    gifts: "disciplina, zanesljivost, daljnovidnost", edge: "počivati in sprejemati, ne da bi bilo treba prej kaj zaslužiti" },
+  aquarius: { name: "Vodnar", essence: "svobodni mislec, ki toči vodo vsem",
+    sun: "Tvoj pogled je izviren in obrnjen v prihodnost, tvoja zvestoba velja idejam in prijateljem. Potrebuješ prostor, da si to, kar si.",
+    moon: "Občutke predelaš z nekaj razdalje: najprej jih razumeš, potem jih spustiš vase.",
+    rising: "Ljudje te spoznajo kot prijazno, nenavadno osebo, ki jo je težko predvideti, in to v dobrem smislu.",
+    gifts: "izvirnost, pravičnost, prijateljstvo", edge: "ostati ob čustvih, ne le ob idejah" },
+  pisces: { name: "Ribi", essence: "ocean, ki objame vse sanje",
+    sun: "Svet čutiš brez meja: sočutje, domišljija in intuicija so tvoj kompas.",
+    moon: "Razpoloženja drugih vpijaš kot goba. Glasba, voda, umetnost in tišina ti pomagajo, da jih ožmeš iz sebe.",
+    rising: "Deluješ blago, zasanjano in dobronamerno. Ljudje ti zaupajo skrivnosti.",
+    gifts: "sočutje, domišljija, intuicija", edge: "zdrave meje" },
+};
+
+export const elements: Record<Element, { name: string; text: string }> = {
+  fire: { name: "Ogenj", text: "Energija, navdušenje in dejanje. Ogenj greje in navdihuje; potrebuje prostor in zrak, da lahko diha." },
+  earth: { name: "Zemlja", text: "Praktičnost, potrpežljivost in telo. Zemlja gradi, pomirja in naredi stvari resnične." },
+  air: { name: "Zrak", text: "Ideje, besede in povezovanje. Zrak prenaša informacije in ohranja stvari lahke in poštene." },
+  water: { name: "Voda", text: "Občutki, intuicija in navezanost. Voda začuti neizrečeno in drži ljudi blizu." },
+};
+export const modalities: Record<Modality, { name: string; text: string }> = {
+  cardinal: { name: "Kardinalno", text: "stvari sproži" },
+  fixed: { name: "Fiksno", text: "stvari ohranja" },
+  mutable: { name: "Spremenljivo", text: "se prilagaja in povezuje" },
+};
+
+/** `governs` is written as clauses, so it reads the same after any verb a template puts in front of it. */
+export const points: Record<Point, { name: string; glyph: string; governs: string }> = {
+  sun: { name: "Sonce", glyph: "☉", governs: "kdo si v jedru, od kod ti prihaja življenjska moč in kaj te najbolj naredi tebe" },
+  moon: { name: "Luna", glyph: "☽", governs: "kaj čustveno potrebuješ in ob čem se počutiš varno" },
+  mercury: { name: "Merkur", glyph: "☿", governs: "kako razmišljaš, govoriš in se učiš" },
+  venus: { name: "Venera", glyph: "♀", governs: "kako ljubiš, kaj se ti zdi lepo in kaj ceniš" },
+  mars: { name: "Mars", glyph: "♂", governs: "kako greš za tem, kar želiš, kaj te žene in kako se jeziš" },
+  jupiter: { name: "Jupiter", glyph: "♃", governs: "kje rasteš, zaupaš življenju in najdeš srečo" },
+  saturn: { name: "Saturn", glyph: "♄", governs: "kje prevzemaš odgovornost, postavljaš meje in zoriš" },
+  uranus: { name: "Uran", glyph: "♅", governs: "kje potrebuješ svobodo in delaš po svoje (generacijski planet)" },
+  neptune: { name: "Neptun", glyph: "♆", governs: "o čem sanjaš, kakšni so tvoji ideali in kje se meje raztopijo (generacijski planet)" },
+  pluto: { name: "Pluton", glyph: "♇", governs: "kje se dogajajo globoke spremembe, kje je moč in kje se znova rodiš (generacijski planet)" },
+  node: { name: "Severni lunin vozel", glyph: "☊", governs: "v katero smer rasteš, tudi ko se ti zdi neznana, pa se vseeno izplača" },
+  asc: { name: "Ascendent", glyph: "AC", governs: "kakšen prvi vtis pustiš, kakšen je tvoj slog in kako se lotiš novega" },
+  mc: { name: "Sredina neba", glyph: "MC", governs: "po kateri poti greš v javnosti, kaj je tvoj poklic in kakšen ugled imaš" },
+};
+
+export const houses: string[] = [
+  "ti, telo in prvi vtis", "denar, imetje in samovrednotenje", "sporazumevanje, bratje in sestre ter vsakdanje učenje",
+  "dom, korenine in družina", "ustvarjalnost, romantika, igra in otroci", "delovne navade, zdravje in služenje drugim",
+  "partnerstva in tesne vezi v štiri oči", "intimnost, skupna sredstva in preobrazba", "potovanja, prepričanja in višje izobraževanje",
+  "kariera, poklic in javno življenje", "prijatelji, skupnost in upi", "počitek, notranji svet in zaključki",
+];
+
+/** `tone` is a bare verb that takes the accusative, so a template can follow it with bAcc(planet): "podpira Venero", "izziva Mars". */
+export const aspects: Record<AspectType, { name: string; symbol: string; natal: string; pair: string; tone: string }> = {
+  conjunction: { name: "konjunkcija", symbol: "☌", natal: "ta dva dela tebe delujeta kot eno: močno, zlito, včasih ju je težko ločiti",
+    pair: "srečata se na istem mestu: močan, takojšen občutek „poznam te že dolgo“, ki okrepi vse, česar se dotakne", tone: "srečuje" },
+  sextile: { name: "sekstil", symbol: "⚹", natal: "ta dela tebe zlahka sodelujeta, ko vložiš nekaj truda",
+    pair: "lahka, prijateljska vez, ki raste, ko jo uporabljata oba: dobra za skupno delo in pogovor", tone: "podpira" },
+  square: { name: "kvadrat", symbol: "□", natal: "ta dela tebe pritiskata drug proti drugemu, iz tega pa nastaneta zagon in rast",
+    pair: "trenje, ki ukreše iskro: izzivata drug drugega, in če to dobro preneseta, skupaj rasteta hitreje", tone: "izziva" },
+  trine: { name: "trigon", symbol: "△", natal: "ta dela tebe naravno tečeta skupaj: prirojen talent",
+    pair: "naraven tok in lahkotnost: ta del drug drugega razumeta brez veliko razlage", tone: "spremlja" },
+  opposition: { name: "opozicija", symbol: "☍", natal: "ta dela tebe vlečeta na nasprotni strani, dokler se ju ne naučiš uravnotežiti",
+    pair: "magnetni nasprotji: v drugem vidiš tisto, kar tebi manjka, in to privlači ter zahteva ravnovesje", tone: "zrcali" },
+};
