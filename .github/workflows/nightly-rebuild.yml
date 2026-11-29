@@ -16,7 +16,7 @@ jobs:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: curl --fail --silent --show-error --retry 3 --retry-delay 30 -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Bing, Yandex, Seznam and Naver only. Google does not use IndexNow and finds new pages through the sitemap.
