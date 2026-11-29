@@ -9,7 +9,7 @@ export type AppCopy = {
   widget: { empty: string };
 };
 
-export const APP_COPY: Record<"en" | "mk" | "de" | "sr", AppCopy> = {
+export const APP_COPY: Record<"en" | "mk" | "de" | "sr" | "sl", AppCopy> = {
   en: {
     tabs: { today: "Today", horoscope: "Horoscope", tests: "Tests", bonds: "Bonds", profile: "Profile", aria: "Main sections" },
     reminder: {
@@ -57,6 +57,18 @@ export const APP_COPY: Record<"en" | "mk" | "de" | "sr", AppCopy> = {
       promptAllow: "Uključi podsetnik", promptLater: "Ne sada",
     },
     widget: { empty: "Otvori Horoscop i izaberi znak" },
+  },
+  sl: {
+    tabs: { today: "Danes", horoscope: "Horoskop", tests: "Testi", bonds: "Odnosi", profile: "Profil", aria: "Glavni deli" },
+    reminder: {
+      title: "Jutranji horoskop", sub: "Kratek vpogled vsako jutro ob uri, ki jo izbereš. Deluje tudi brez interneta.",
+      toggle: "Dnevni opomnik", time: "Ura", sign: "Znamenje", save: "Shrani", saved: "Opomnik je vklopljen za vsako jutro.", off: "Opomnik je izklopljen.",
+      denied: "Obvestila so blokirana. Dovoliš jih lahko v nastavitvah telefona.", notifTitle: (s) => `${s} · danes`,
+      promptTitle: "Horoskop vsako jutro",
+      promptBody: "Horoscop ti lahko ob izbrani uri pokaže kratek jutranji vpogled. Ostane na tem telefonu in deluje brez interneta. Nato te bo telefon vprašal za dovoljenje za obvestila.",
+      promptAllow: "Vklopi opomnik", promptLater: "Ne zdaj",
+    },
+    widget: { empty: "Odpri Horoscop in izberi znamenje" },
   },
 };
 export const appCopy = (locale: string): AppCopy => APP_COPY[locale as keyof typeof APP_COPY] ?? APP_COPY.en;

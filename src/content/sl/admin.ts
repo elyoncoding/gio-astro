@@ -1,0 +1,43 @@
+import { plural } from "@/content/horoscope/sl-cases";
+import type { Admin } from "../en/admin";
+
+export const admin: Admin = {
+  title: "Nadzorna plošča", sub: "Preizkuševalci, povabila, stikala, številke in odzivi na enem mestu.",
+  tabs: { overview: "Pregled", testers: "Preizkuševalci", invites: "Povabila", leads: "Stiki", switches: "Stikala", stats: "Statistika", feedback: "Odzivi" },
+  leads: {
+    count: (shown: number, total: number) => `${shown} od ${total}`,
+    search: "Išči po imenu, e-pošti, jeziku ali testu", csv: "Izvozi CSV", more: (n: number) => `Prikazanih je prvih ${n}. Išči, da zožiš izbor, ali izvozi celoten seznam.`,
+    note: "Trženjska e-sporočila smejo prejemati samo stiki, označeni s „Potrjeno“. Izvoz vsebuje datume potrditve in odjave.",
+    marketing: { ok: "Potrjeno", unconfirmed: "Označeno, nepotrjeno", unsubscribed: "Odjavljeno", none: "Brez trženja" },
+  },
+  refresh: "Osveži", loading: "Nalagam…", empty: "Tu še ni ničesar.", error: "Nalaganje ni uspelo. Poskusi z Osveži.",
+  joined: "Račun od", lastVisit: "Zadnji obisk", never: "še ne", profile: "Profil", quizzes: "Testi", people: "Ljudje",
+  you: "ti", adminBadge: "admin",
+  profileOf: (n: number, t: number) => `${n}/${t}`,
+  testersCount: (n: number) => `${n} ${plural(n, "račun", "računa", "računi", "računov")}`,
+  addTitle: "Povabi ljudi", addHint: "En e-poštni naslov v vrstico ali prilepi seznam.", add: "Dodaj na seznam povabil",
+  added: (n: number) => `Dodano na seznam povabil: ${n}.`,
+  invited: "Povabljeni", waitlist: "Čakalni seznam", joinedOn: (d: string) => `račun od ${d}`, notJoined: "še nima računa",
+  invite: "Povabi", inviteSend: "Povabi + e-pošta", email: "E-pošta", gmail: "Gmail", copy: "Kopiraj sporočilo", copied: "Kopirano ✓",
+  uninvite: "Prekliči povabilo", remove: "Odstrani", confirmUninvite: (e: string) => `Odstranimo ${e} s seznama povabil? Če račun že obstaja, ostane; s tem povabilom se le ni več mogoče znova registrirati.`,
+  confirmRemove: (e: string) => `Odstranimo ${e} s čakalnega seznama?`,
+  emailHint: "„E-pošta“ odpre tvojo poštno aplikacijo s pripravljenim sporočilom. „Gmail“ ga odpre v spletnem Gmailu. Nič se ne pošlje, dokler ne pritisneš Pošlji.",
+  fromWaitlist: (d: string) => `na čakalnem seznamu od ${d}`,
+  switches: {
+    private_beta: { name: "Zasebna beta", on: "Vklopljeno: strani aplikacije zahtevajo prijavo. Začetna stran, pregled testov in pravne strani ostanejo javni.", off: "Izklopljeno: vsak lahko uporablja aplikacijo brez računa (podatki ostanejo na napravi)." },
+    signups_open: { name: "Odprta registracija", on: "Vklopljeno: vsak lahko ustvari račun, povabilo ni potrebno.", off: "Izklopljeno: račun lahko ustvarijo samo e-poštni naslovi s seznama povabil." },
+    captcha: { name: "Captcha (preverjanje botov)", on: "Vklopljeno: aplikacija ob prijavi in na čakalnem seznamu prikaže preverjanje Turnstile.", off: "Izklopljeno: v aplikaciji ni preverjanja botov." },
+  },
+  captchaWarn: "To nastavitev drži usklajeno z zaščito pred boti v sistemu za prijavo. Če sistem zahteva captcho, ta pa je izklopljena, prijave ne bodo delovale.",
+  saved: "Shranjeno", changedBy: (d: string) => `spremenjeno ${d}`,
+  range: (d: number) => `Zadnjih ${d} dni`,
+  stat: { visits: "Obiski", visits_7d: "Obiski, zadnjih 7 dni", visits_today: "Obiski danes", signed_in_visitors: "Prijavljeni obiskovalci", quizzes_done: "Rešeni testi", quizzes_saved: "Rezultati, shranjeni v računih", compat_reports: "Poročila o združljivosti", bond_checks: "Preverbe odnosa", shared_cards: "Deljene kartice", testers: "Računi", invites: "Povabila", invites_used: "Porabljena povabila", waitlist: "Na čakalnem seznamu", feedback_open: "Odprti odzivi", friend_invites_sent: "Poslana povabila prijateljem", friend_invites_accepted: "Sprejeta povabila prijateljev" },
+  ov: { visits: "Obiski", leads: "Novi stiki", leadsAll: (all: number, ok: number) => `${all} skupaj · ${ok} potrjenih za e-pošto`, conversion: "Konverzija obrazca, %", conversionHint: (s: number, v: number) => `${s} poslanih od ${v}, ki so videli obrazec`, quizzes: "Rešeni testi", shares: "Deljenja", visitsPerDay: "Obiski na dan", sources: "Od kod prihajajo obiskovalci", languages: "Jeziki", sections: "Deli strani", devices: "Naprave", pages: "Vstopne strani (datumi združeni v *)", leadSources: "Stiki po testu", leadLangs: "Stiki po jeziku", shareVia: "Deljenja po kanalu", note: "Obiski se štejejo enkrat na zavihek, brez piškotkov. Iskalni roboti so izključeni od 29. 11. 2026; viri in naprave se beležijo od tega dne, starejši obiski so »unknown«.", gsc: "Google iskanje", gscOff: "Search Console še ni povezan.", gscHow: "V Supabase dodaj skrivni ključ GSC_SERVICE_ACCOUNT in temu service accountu daj dostop do horoscop.si v Search Console.", gscErr: "Search Console se ni odzval", gscLag: "Google poroča s približno 3 dnevi zamika", clicks: "Kliki", impressions: "Prikazi", position: "Povprečni položaj", clicksPerDay: "Kliki iz Googla na dan", imprPerDay: "Prikazi v Googlu na dan", queries: "Najpogostejša iskanja", gscPages: "Najboljše strani v Googlu", countries: "Države" },
+  byQuiz: "Rešeno po testih",
+  statsNote: "Obiski se štejejo enkrat na sejo zavihka v brskalniku, brez piškotkov in brez sledenja po drugih straneh.",
+  open: "Odprto", resolved: "Rešeno", all: "Vse", markResolved: "Označi kot rešeno", reopen: "Znova odpri", del: "Izbriši", confirmDelete: "Izbrišemo ta odziv?",
+  page: "Stran", from: "Od",
+  fbButton: "Odziv", fbTitle: "Povej nam, kaj misliš", fbHint: "Kaj ti je všeč, kaj se ti ne zdi prav, kaj manjka? Preberemo vsako sporočilo.",
+  fbPh: "Piši tukaj…", fbSend: "Pošlji", fbThanks: "Hvala! Prejeli smo. 💫", fbClose: "Zapri", fbPage: (p: string) => `Pošlje se skupaj s stranjo, na kateri si: ${p}`,
+  fbError: "Ni uspelo. Poskusi znova.",
+};

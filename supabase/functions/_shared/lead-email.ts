@@ -11,15 +11,15 @@ export const REPLY_TO = "contact@horoscop.si";
 type Names = Record<string, string> & { en: string };
 /** Test ids that may appear in an email or a link. Keep in step with ALL_QUIZ_IDS (tests/lead-email.test.ts checks it). */
 export const TESTS: Record<string, Names> = {
-  "big-five": { en: "Big Five", mk: "Големите пет", de: "Big Five", sr: "Velikih pet" },
-  "big-five-long": { en: "Big Five, full version", mk: "Големите пет, цела верзија", de: "Big Five, ausführlich", sr: "Velikih pet, puna verzija" },
-  attachment: { en: "Attachment style", mk: "Приврзаност", de: "Bindungsstil", sr: "Stil vezivanja" },
-  nine: { en: "Nine motivations", mk: "Девет мотивации", de: "Neun Motive", sr: "Devet motivacija" },
-  care: { en: "Care styles", mk: "Начини на грижа", de: "Zuwendungsstile", sr: "Stilovi brige" },
-  shadow: { en: "Shadow and light", mk: "Сенка и светлина", de: "Schatten und Licht", sr: "Senka i svetlo" },
-  dosha: { en: "Body type", mk: "Тип на тело", de: "Körpertyp", sr: "Tip tela" },
-  explorer: { en: "Autopilot or explorer", mk: "Автопилот или истражувач", de: "Autopilot oder Entdecker", sr: "Autopilot ili istraživač" },
-  "four-letter": { en: "Four-letter type", mk: "Тип од четири букви", de: "Vier-Buchstaben-Typ", sr: "Tip od četiri slova" },
+  "big-five": { en: "Big Five", mk: "Големите пет", de: "Big Five", sr: "Velikih pet", sl: "Velikih pet" },
+  "big-five-long": { en: "Big Five, full version", mk: "Големите пет, цела верзија", de: "Big Five, ausführlich", sr: "Velikih pet, puna verzija", sl: "Velikih pet, celotna različica" },
+  attachment: { en: "Attachment style", mk: "Приврзаност", de: "Bindungsstil", sr: "Stil vezivanja", sl: "Stil navezanosti" },
+  nine: { en: "Nine motivations", mk: "Девет мотивации", de: "Neun Motive", sr: "Devet motivacija", sl: "Devet motivacij" },
+  care: { en: "Care styles", mk: "Начини на грижа", de: "Zuwendungsstile", sr: "Stilovi brige", sl: "Stili skrbi" },
+  shadow: { en: "Shadow and light", mk: "Сенка и светлина", de: "Schatten und Licht", sr: "Senka i svetlo", sl: "Senca in svetloba" },
+  dosha: { en: "Body type", mk: "Тип на тело", de: "Körpertyp", sr: "Tip tela", sl: "Tip telesa" },
+  explorer: { en: "Autopilot or explorer", mk: "Автопилот или истражувач", de: "Autopilot oder Entdecker", sr: "Autopilot ili istraživač", sl: "Samodejni pilot ali raziskovalec" },
+  "four-letter": { en: "Four-letter type", mk: "Тип од четири букви", de: "Vier-Buchstaben-Typ", sr: "Tip od četiri slova", sl: "Tip s štirimi črkami" },
 };
 
 const TEXT = {
@@ -86,6 +86,23 @@ const TEXT = {
     notYou: "Ovo nije od tebe? Onda je neko greškom upisao tvoju adresu. Možeš da ignorišeš ovaj mejl.",
     footer: "Ovaj mejl dobijaš zato što je ova adresa uneta na sajtu horoscop.si.",
     unsubscribe: "Odjavi se", privacy: "Privatnost",
+  },
+  // Copied from src/content/sl/inline-shared.ts (leadEmail): Deno cannot import it.
+  sl: {
+    subject: "Tvoja pot nazaj na Horoscop",
+    pre: "Tvoji rezultati ostanejo na tej napravi. Tako prideš nazaj do njih.",
+    hello: (n: string | null) => (n ? `Živijo, ${n}!` : "Živijo!"),
+    lead: "Hvala, ker preizkušaš Horoscop.",
+    leadTest: (t: string) => `Hvala za test „${t}“ na Horoscopu.`,
+    device: "Tvoji rezultati ostanejo na tej napravi. V tem e-sporočilu jih ni, tvojih odgovorov pa nikoli ne vidimo.",
+    openHint: "Povezavo odpri v istem brskalniku, v katerem je bil rešen test.",
+    open: "Odpri moje rezultate", test: "Nazaj na test", tests: "Poglej vse teste",
+    confirmTitle: "En klik za novice",
+    confirmText: "Polje za občasne novice s Horoscopa je označeno. Potrdi, da je to tvoja izbira. Brez tega klika ti ne pošiljamo novic, tvoji rezultati pa od tega v nobenem primeru niso odvisni. Povezava velja 30 dni.",
+    confirm: "Da, pošiljajte mi novice",
+    notYou: "Ta zahteva ni od tebe? Potem je nekdo po pomoti vpisal tvoj naslov. To e-sporočilo lahko prezreš.",
+    footer: "To e-sporočilo prejemaš, ker je bil ta naslov vpisan na horoscop.si.",
+    unsubscribe: "Odjava", privacy: "Zasebnost",
   },
 };
 type Lang = keyof typeof TEXT;

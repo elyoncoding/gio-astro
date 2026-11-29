@@ -13,12 +13,16 @@ describe("yearly 2027 lint catches what it claims to", () => {
     expect(datesIn("mk", "на 26 јули и 13 декември 2026")).toEqual(["2027-07-26", "2026-12-13"]);
     expect(datesIn("sr", "Od 26. jula do 13. decembra 2026.")).toEqual(["2027-07-26", "2026-12-13"]);
     expect(datesIn("sr", "26. jul")).toEqual(["2027-07-26"]);
+    expect(datesIn("sl", "Od 26. julija do 13. decembra 2026.")).toEqual(["2027-07-26", "2026-12-13"]);
+    expect(datesIn("sl", "26. julij")).toEqual(["2027-07-26"]);
+    expect(splitSentences("Jupiter 26. julija vstopi v tvojo 9. hišo. To je nov začetek.")).toEqual(["Jupiter 26. julija vstopi v tvojo 9. hišo.", "To je nov začetek."]);
     expect(datesIn("en", "on July 26 and December 13, 2026")).toEqual(["2027-07-26", "2026-12-13"]);
   });
   for (const [lang, fake, wrongPlanet, wrongHouse, loose] of [
     ["en", "Jupiter moves on July 25.", "Saturn moves on July 26.", "Jupiter enters your 3rd house.", "Mercury turns on March 3 to 12."],
     ["de", "Jupiter zieht am 25. Juli weiter.", "Saturn zieht am 26. Juli weiter.", "Jupiter steht im 3. Haus.", "Merkur dreht vom 3. bis 12. März."],
     ["mk", "Јупитер се движи на 25 јули.", "Сатурн се движи на 26 јули.", "Јупитер е во 3-тиот дом.", "Меркур се врти од 3 до 12 март."],
+    ["sl", "Jupiter se premakne 25. julija.", "Saturn se premakne 26. julija.", "Jupiter je v tvoji 3. hiši.", "Merkur se obrne od 3. do 12. marca."],
   ] as const) {
     it(`${lang}: rejects a date the sky does not have`, () => expect(has(lang, fake, "not in sky2027")).toBe(true));
     it(`${lang}: rejects a real date on the wrong planet`, () => expect(has(lang, wrongPlanet, "belongs to")).toBe(true));
@@ -29,5 +33,6 @@ describe("yearly 2027 lint catches what it claims to", () => {
     expect(lintPage("en", "capricorn", page("Jupiter enters Virgo, your 9th house, on July 26."), "x").filter((b) => /sky2027|belongs|not there/.test(b))).toEqual([]);
     expect(lintPage("de", "capricorn", page("Jupiter wechselt am 26. Juli in dein 9. Haus."), "x").filter((b) => /sky2027|belongs|not there/.test(b))).toEqual([]);
     expect(lintPage("mk", "capricorn", page("Јупитер влегува во 9-тиот дом на 26 јули."), "x").filter((b) => /sky2027|belongs|not there/.test(b))).toEqual([]);
+    expect(lintPage("sl", "capricorn", page("Jupiter 26. julija vstopi v tvojo 9. hišo."), "x").filter((b) => /sky2027|belongs|not there/.test(b))).toEqual([]);
   });
 });

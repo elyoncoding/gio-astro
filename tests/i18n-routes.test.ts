@@ -33,7 +33,7 @@ describe("i18n route map", () => {
     expect(localizedPath("de", "/horoscope/leo/2026-10-13/")).toBe("/de/tageshoroskop/loewe/2026-10-13/");
     expect(localizedPath("de", "/blog/x/")).toBe("/de/blog/x/");
   });
-  it("builds hreflang with x-default", () => expect(routeAlternates("/pricing/")).toEqual({ en: "/en/pricing/", mk: "/mk/ceni/", de: "/de/preise/", sr: "/sr/cene/", "x-default": "/en/pricing/" }));
+  it("builds hreflang with x-default", () => expect(routeAlternates("/pricing/")).toEqual({ en: "/en/pricing/", mk: "/mk/ceni/", de: "/de/preise/", sr: "/sr/cene/", sl: "/sl/cene/", "x-default": "/en/pricing/" }));
   it("switches language to German", () => expect(switchLocale("/mk/dneven-horoskop/oven/", "de")).toBe("/de/tageshoroskop/widder/"));
   it("geo/cookie redirect only touches the bare root, cookie first, temporary status", () => {
     const cfg = JSON.parse(readFileSync("vercel.json", "utf8")) as { routes: { src?: string; status?: number; has?: { type: string; key: string; value: string }[]; headers?: Record<string, string> }[] };
@@ -46,7 +46,8 @@ describe("i18n route map", () => {
     const to = (country: string) => root.find((r) => r.has?.[0]?.key === "x-vercel-ip-country" && r.has[0].value === country)?.headers?.Location;
     expect(to("MK")).toBe("/mk/"); for (const c of ["DE", "AT", "CH", "LI"]) expect(to(c)).toBe("/de/");
     for (const c of ["RS", "BA", "ME", "HR"]) expect(to(c)).toBe("/sr/");
-    expect(root.find((r) => r.has?.[0]?.key === "lang" && r.has[0].value === "sr")?.headers?.Location).toBe("/sr/");
+    expect(to("SI")).toBe("/sl/");
+    for (const l of ROUTE_LOCALES) expect(root.find((r) => r.has?.[0]?.key === "lang" && r.has[0].value === l)?.headers?.Location, l).toBe(`/${l}/`);
     expect(root.at(-1)).toMatchObject({ headers: { Location: "/en/" } }); expect(root.at(-1)!.has).toBeUndefined();
     // No rule redirects an already-prefixed URL by country or cookie.
     expect(cfg.routes.filter((r) => r.has && r.src !== "/")).toEqual([]);
@@ -57,7 +58,7 @@ describe("i18n route map", () => {
     const rules = before.map((r) => new RegExp(`^${r.src}$`));
     const hit = sitemap().map((e) => new URL(e.url).pathname).filter((p) => rules.some((rx) => rx.test(p)));
     expect(hit).toEqual([]);
-    for (const p of ["/mk/numerologija/", "/sr/numerologija/", "/mk/horoskop-2027/oven/", "/sr/horoskop-2027/ovan/", "/mk/mesecev-kalendar/", "/sr/mesecev-kalendar/", "/mk/mesecev-znak-kalkulator/", "/sr/mesecev-znak-kalkulator/", "/mk/natalna-karta-kalkulator/", "/sr/natalna-karta-kalkulator/"]) expect(rules.some((rx) => rx.test(p)), p).toBe(false);
+    for (const p of ["/mk/numerologija/", "/sr/numerologija/", "/mk/horoskop-2027/oven/", "/sr/horoskop-2027/ovan/", "/mk/mesecev-kalendar/", "/sr/mesecev-kalendar/", "/mk/mesecev-znak-kalkulator/", "/sr/mesecev-znak-kalkulator/", "/mk/natalna-karta-kalkulator/", "/sr/natalna-karta-kalkulator/", "/sl/numerologija/", "/sl/horoskop-2027/oven/", "/sl/cene/", "/sr/cene/", "/sl/dnevni-horoskop/oven/", "/sr/dnevni-horoskop/ovan/", "/sl/mesecni-horoskop/", "/sl/retrogradni-merkur/", "/sl/ascendent-kalkulator/", "/mk/ascendent-kalkulator/"]) expect(rules.some((rx) => rx.test(p)), p).toBe(false);
   });
   it("sends every other locale away from a shared folder", () => {
     const cfg = JSON.parse(readFileSync("vercel.json", "utf8")) as { routes: { src: string; status?: number; headers?: { Location: string } }[] };
@@ -66,7 +67,15 @@ describe("i18n route map", () => {
     expect(to("/sr/numerology/")).toBe("/sr/numerologija/"); expect(to("/sr/ceni/")).toBe("/sr/cene/"); expect(to("/mk/cene/")).toBe("/mk/ceni/");
     expect(to("/sr/dneven-horoskop/oven/")).toBe("/sr/dnevni-horoskop/ovan/"); expect(to("/sr/horoscope/pisces/2026-10-13/")).toBe("/sr/dnevni-horoskop/ribe/");
     expect(to("/mk/dnevni-horoskop/ovan/")).toBe("/mk/dneven-horoskop/oven/"); expect(to("/sr/premium/")).toBe("/sr/cene/");
-    expect(to("/sr/dnevni-horoskop/ovan/2026-10-13/")).toBe("/sr/dnevni-horoskop/$1/"); // the dated rule, after the filesystem
+  });
+  it("sends a dated horoscope that this build does not have to its sign page with a temporary redirect", () => {
+    // A late or failed nightly build must never tell search engines that tomorrow's page moved for good.
+    const cfg = JSON.parse(readFileSync("vercel.json", "utf8")) as { routes: { src: string; status?: number; headers?: { Location: string } }[] };
+    const rule = (p: string) => cfg.routes.find((r) => r.status !== undefined && new RegExp(`^${r.src}$`).test(p));
+    for (const [p, to] of [["/sr/dnevni-horoskop/ovan/2026-10-13/", "/sr/dnevni-horoskop/$1/"], ["/de/tageshoroskop/widder/2030-01-01/", "/de/tageshoroskop/$1/"], ["/mk/dneven-horoskop/oven/2030-01-01/", "/mk/dneven-horoskop/$1/"], ["/sl/dnevni-horoskop/oven/2030-01-01/", "/sl/dnevni-horoskop/$1/"], ["/en/horoscope/aries/2030-01-01/", "/en/horoscope/$1/"]]) {
+      expect(rule(p)?.status, p).toBe(307);
+      expect(rule(p)?.headers?.Location, p).toBe(to);
+    }
   });
   it("switches language on localized pages", () => expect(switchLocale("/mk/dneven-horoskop/oven/", "en")).toBe("/en/horoscope/aries/"));
   it("vercel.json 308s every wrong-locale slug", () => {
@@ -128,6 +137,67 @@ describe("Serbian", () => {
   });
 });
 
+describe("Slovenian", () => {
+  it("keeps the URLs of the Slovenian test and has natural slugs for every other section", () => {
+    const signs = ["oven", "bik", "dvojcka", "rak", "lev", "devica", "tehtnica", "skorpijon", "strelec", "kozorog", "vodnar", "ribi"];
+    expect(Object.values(SIGN_SLUGS.sl)).toEqual(signs);
+    expect(localizedPath("sl", "/horoscope/")).toBe("/sl/dnevni-horoskop/");
+    for (const [s, slug] of Object.entries(SIGN_SLUGS.sl)) expect(localizedPath("sl", `/horoscope/${s}/`)).toBe(`/sl/dnevni-horoskop/${slug}/`);
+    expect(localizedPath("sl", "/monthly-horoscope/gemini/")).toBe("/sl/mesecni-horoskop/dvojcka/");
+    expect(localizedPath("sl", "/pricing/")).toBe("/sl/cene/");
+    expect(localizedPath("sl", "/zodiac/scorpio/")).toBe("/sl/zodiakalna-znamenja/skorpijon/");
+    expect(localizedPath("sl", "/weekly-horoscope/leo/")).toBe("/sl/tedenski-horoskop/lev/");
+    expect(localizedPath("sl", "/horoscope-2027/capricorn/")).toBe("/sl/horoskop-2027/kozorog/");
+    expect(localizedPath("sl", "/sign-compatibility/sagittarius-and-pisces/")).toBe("/sl/zdruzljivost-znamenj/strelec-in-ribi/");
+    expect(localizedPath("sl", "/rising-sign/")).toBe("/sl/ascendent-kalkulator/");
+    expect(localizedPath("sl", "/moon-calendar/")).toBe("/sl/lunin-koledar/");
+    expect(localizedPath("sl", "/mercury-retrograde/2027/")).toBe("/sl/retrogradni-merkur/2027/");
+    expect(localizedPath("sl", "/numerology/angel-numbers/111/")).toBe("/sl/numerologija/angelske-stevilke/111/");
+    expect(localizedPath("sl", "/numerology/life-path/")).toBe("/sl/numerologija/zivljenjska-pot/");
+    expect(localizedPath("sl", "/numerology/personal-year/")).toBe("/sl/numerologija/osebno-leto/");
+    expect(localizedPath("sl", "/numerology/mirror-hours/11-11/")).toBe("/sl/numerologija/zrcalne-ure/11-11/");
+    expect(localizedPath("sl", "/numerology/calculator/name/")).toBe("/sl/numerologija/kalkulator/ime/");
+    expect(localizedPath("sl", "/numerology/compatibility/1-and-22/")).toBe("/sl/numerologija/zdruzljivost/1-in-22/");
+    expect(Object.values(NUM_SLUGS).every((row) => row.sl)).toBe(true);
+    expect(Object.values(SECTION_SLUGS).every((row) => row.sl)).toBe(true);
+  });
+  it("switches between Slovenian and the languages it shares folders with", () => {
+    expect(switchLocale("/sr/dnevni-horoskop/ovan/", "sl")).toBe("/sl/dnevni-horoskop/oven/");
+    expect(switchLocale("/sl/dnevni-horoskop/dvojcka/", "sr")).toBe("/sr/dnevni-horoskop/blizanci/");
+    expect(switchLocale("/mk/ascendent-kalkulator/", "sl")).toBe("/sl/ascendent-kalkulator/");
+    expect(switchLocale("/sl/numerologija/angelske-stevilke/111/", "mk")).toBe("/mk/numerologija/angelski-broevi/111/");
+  });
+  it("gives a folder sl shares to every locale that uses it and nobody else", () => {
+    for (const [section, owner, others] of [["horoscope", "sr", ["sr", "sl"]], ["monthly-horoscope", "sr", ["sr", "sl"]], ["mercury-retrograde", "sr", ["sr", "sl"]], ["pricing", "sr", ["sr", "sl"]], ["rising-sign", "mk", ["mk", "sl"]], ["numerology", "mk", ["mk", "sr", "sl"]], ["horoscope-2027", "mk", ["mk", "sr", "sl"]]] as const) {
+      for (const l of ROUTE_LOCALES) expect(servesFolder(l, section, owner), `${section} ${l}`).toBe((others as readonly string[]).includes(l));
+    }
+    for (const f of ["dnevni-horoskop/page.tsx", "mesecni-horoskop/page.tsx", "mesecni-horoskop/[...slug]/page.tsx", "retrogradni-merkur/page.tsx", "retrogradni-merkur/[...slug]/page.tsx", "ascendent-kalkulator/page.tsx"]) {
+      expect(readFileSync(`src/app/[lang]/${f}`, "utf8"), f).not.toMatch(/lang [!=]== "(mk|sr)"/);
+    }
+  });
+  it("keeps a folder sl shares in the export for its locales", () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "prune-"));
+    for (const d of ["sl/cene", "sr/cene", "mk/cene", "sl/dnevni-horoskop", "sr/dnevni-horoskop", "de/dnevni-horoskop", "sl/ascendent-kalkulator", "mk/ascendent-kalkulator", "sr/ascendent-kalkulator", "sl/zodiakalna-znamenja", "en/zodiakalna-znamenja"]) mkdirSync(path.join(dir, "out", d), { recursive: true });
+    execFileSync(process.execPath, [path.resolve("scripts/prune-locale-shells.mjs")], { cwd: dir });
+    const has = (d: string) => existsSync(path.join(dir, "out", d));
+    expect(["sl/cene", "sr/cene", "sl/dnevni-horoskop", "sr/dnevni-horoskop", "sl/ascendent-kalkulator", "mk/ascendent-kalkulator", "sl/zodiakalna-znamenja"].map(has)).toEqual([true, true, true, true, true, true, true]);
+    expect(["mk/cene", "de/dnevni-horoskop", "sr/ascendent-kalkulator", "en/zodiakalna-znamenja"].map(has)).toEqual([false, false, false, false]);
+    rmSync(dir, { recursive: true, force: true });
+  });
+  it("sends a wrong slug in Slovenian to the Slovenian page", () => {
+    const cfg = JSON.parse(readFileSync("vercel.json", "utf8")) as { routes: { src: string; status?: number; headers?: { Location: string } }[] };
+    const to = (p: string) => cfg.routes.find((r) => r.status === 308 && new RegExp(`^${r.src}$`).test(p))?.headers?.Location;
+    expect(to("/sl/horoscope/taurus/")).toBe("/sl/dnevni-horoskop/bik/"); expect(to("/sl/dneven-horoskop/blizanci/")).toBe("/sl/dnevni-horoskop/dvojcka/");
+    expect(to("/sl/horoskopski-znakovi/")).toBe("/sl/zodiakalna-znamenja/"); expect(to("/sl/premium/")).toBe("/sl/cene/");
+    expect(to("/en/zodiakalna-znamenja/lev/")).toBe("/en/zodiac-signs/"); expect(to("/sr/tedenski-horoskop/")).toBe("/sr/nedeljni-horoskop/");
+    expect(to("/en/dnevni-horoskop/tehtnica/")).toBe("/en/horoscope/libra/");
+  });
+  it("has every page in Slovenian, legal pages and open tools included", () => {
+    for (const p of ["/privacy/", "/terms/", "/promise/", "/learn/", "/deep/", "/quiz/big-five/", "/start/", "/match/", "/bond/", "/email/"]) expect(languageAlternates(p).sl, p).toBe(`/sl${p}`);
+    for (const f of ["privacy", "terms", "promise", "learn"]) expect(readFileSync(`src/app/[lang]/${f}/page.tsx`, "utf8"), f).toMatch(/<(Privacy|Terms|Promise|Learn)Sl \/>/);
+  });
+});
+
 describe("new URL families", () => {
   const PAGES = ["/zodiac/", "/zodiac/aries/", "/zodiac/capricorn/", "/weekly-horoscope/", "/weekly-horoscope/leo/", "/monthly-horoscope/", "/monthly-horoscope/leo/", "/horoscope-2027/", "/horoscope-2027/pisces/", "/sign-compatibility/", "/sign-compatibility/aries-and-leo/", "/sign-compatibility/leo-and-leo/", "/sign-compatibility/sagittarius-and-capricorn/", "/rising-sign/", "/moon-sign/", "/birth-chart/", "/moon-calendar/", "/moon-calendar/2026-11/", "/mercury-retrograde/", "/mercury-retrograde/2027/"];
   it("round-trips every family in every locale", () => {
@@ -163,7 +233,7 @@ describe("new URL families", () => {
   it("builds hreflang for all locales plus x-default on English", () => {
     for (const p of PAGES) {
       const a = languageAlternates(p);
-      expect(Object.keys(a).sort()).toEqual(["de", "en", "mk", "sr", "x-default"]);
+      expect(Object.keys(a).sort()).toEqual(["de", "en", "mk", "sl", "sr", "x-default"]);
       expect(a["x-default"]).toBe(a.en);
       for (const l of ROUTE_LOCALES) expect(a[l]).toBe(localizedPath(l, p));
     }

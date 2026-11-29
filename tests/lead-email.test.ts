@@ -8,10 +8,10 @@ const base = { firstName: "Ana", source: "big-five", unsubscribeToken: "U".repea
 const plain = (s: string) => s.replace(/https?:\/\/\S+/g, "");
 
 describe("the welcome email", () => {
-  for (const locale of ["en", "mk", "de", "sr"]) {
+  for (const locale of ["en", "mk", "de", "sr", "sl"]) {
     it(`${locale}: says results stay on the device, in html and text`, () => {
       const m = renderWelcome({ ...base, locale });
-      const line = { en: "Your results stay on this device.", mk: "Твоите резултати остануваат на овој уред.", de: "Deine Ergebnisse bleiben auf diesem Gerät.", sr: "Tvoji rezultati ostaju na ovom uređaju." }[locale]!;
+      const line = { en: "Your results stay on this device.", mk: "Твоите резултати остануваат на овој уред.", de: "Deine Ergebnisse bleiben auf diesem Gerät.", sr: "Tvoji rezultati ostaju na ovom uređaju.", sl: "Tvoji rezultati ostanejo na tej napravi." }[locale]!;
       expect(m.html).toContain(esc(line));
       expect(m.text).toContain(line);
       expect(m.html).toContain(`<html lang="${locale}">`);
@@ -54,7 +54,7 @@ describe("the welcome email", () => {
     expect(renderWelcome({ ...base, locale: "de" }).text.startsWith("Hallo Ana,")).toBe(true);
   });
   it("never puts a name in the subject", () => {
-    for (const locale of ["en", "mk", "de", "sr"]) expect(renderWelcome({ ...base, locale, firstName: "Ana" }).subject).not.toContain("Ana");
+    for (const locale of ["en", "mk", "de", "sr", "sl"]) expect(renderWelcome({ ...base, locale, firstName: "Ana" }).subject).not.toContain("Ana");
   });
   it("sends an unknown source to the tests page", () => {
     const m = renderWelcome({ ...base, locale: "en", source: "something-new" });
@@ -71,6 +71,11 @@ describe("the welcome email", () => {
     expect(emailLocale("sr")).toBe("sr");
     expect(actionUrl("sr", "confirm", "x")).toContain("/sr/email/");
     for (const id of Object.keys(TESTS)) expect(TESTS[id].sr, id).toBeTruthy();
+  });
+  it("keeps a Slovenian reader on Slovenian pages", () => {
+    expect(emailLocale("sl")).toBe("sl");
+    expect(actionUrl("sl", "confirm", "x")).toContain("/sl/email/");
+    for (const id of Object.keys(TESTS)) expect(TESTS[id].sl, id).toBeTruthy();
   });
 });
 

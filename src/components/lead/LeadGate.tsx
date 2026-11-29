@@ -9,6 +9,7 @@ import { useContent, useHref } from "@/lib/content-context";
 import { LIMITS } from "../../../supabase/functions/_shared/lead-rules";
 import { captchaEnabled, useCaptcha } from "../auth/Captcha";
 import { Check } from "../controls";
+import { track } from "@/lib/track";
 
 /** What the form hands back. `checked` means a Turnstile token went along, the only way an email can follow. */
 type Done = { outcome: LeadOutcome; marketing: boolean; checked: boolean };
@@ -55,6 +56,8 @@ function LeadForm({ source, onDone }: { source: string; onDone: (d: Done) => voi
   // It runs whenever a site key is set, whatever the admin switch says: that switch belongs to sign-in, and here a pass decides whether an email goes out.
   const [touched, setTouched] = useState(false); const cap = useCaptcha(locale, touched, true);
   const [nudged, setNudged] = useState(false);
+  // Counts how many people reach the form and how many send it, so the gate can be measured.
+  useEffect(() => { track("lead_view", { source }); }, [source]);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault(); setErr("");
@@ -62,6 +65,7 @@ function LeadForm({ source, onDone }: { source: string; onDone: (d: Done) => voi
     setBusy(true);
     const outcome = await submitLead({ name, email, marketing, source, locale, marketingText: `${L.marketing} ${L.marketingHint}`, captchaToken: cap.token || undefined, website });
     setBusy(false);
+    track("lead_submit", { source, outcome, marketing });
     if (outcome === "invalid_name" || outcome === "invalid_email") return setErr(L.errors[outcome]);
     onDone({ outcome, marketing, checked: !!cap.token });
   };

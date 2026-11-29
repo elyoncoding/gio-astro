@@ -5,7 +5,7 @@ export const site: typeof En = {
   themeOn: "Moje boje: uključene", themeOff: "Moje boje: isključene", themeHint: "Oboj ceo sajt svojom ličnom paletom po elementu ili se vrati na podrazumevani izgled.",
   datePicker: { day: "Dan", month: "Mesec", year: "Godina", done: "Gotovo", placeholder: "Izaberi datum", title: "Tvoj datum", timePh: "Izaberi vreme", hour: "Sat", minute: "Minut" },
   brand: "Horoscop",
-  language: "Jezik", languages: { en: "English", mk: "Македонски", de: "Deutsch", sr: "Srpski" },
+  language: "Jezik", languages: { en: "English", mk: "Македонски", de: "Deutsch", sr: "Srpski", sl: "Slovenščina" },
   hero: { title: ["Vidi sebe i ljude oko sebe ", "u novom svetlu."], sub: "Dnevni horoskop, kratki testovi ličnosti i numerologija, iskreno i na jednom mestu.", daily: "Pročitaj današnji horoskop", perks: ["Besplatno", "Bez naloga", "Testovi počinju odmah"] },
   footerCols: { astro: "Astrologija", discover: "Testovi i alati", trust: "O nama", chart: "Napravi profil", quizzes: "Svi testovi", match: "Uporedi dve osobe", bond: "Provera veze za dvoje", notes: "Današnja poruka po znaku", blurb: "Besplatno je, bez naloga, i uvek jasno kažemo šta je istraživanje, a šta tradicija." },
   tagline: "Iskreno ogledalo za tebe i tvoje odnose",
@@ -19,4 +19,6 @@ export const site: typeof En = {
     unknownTime: "Ne znam vreme rođenja", optional: "nije obavezno", free: "Besplatno", locked: "Još nije otključano", unlock: "Otključaj",
     minutes: (n: number) => `${n} min`, retake: "Ponovi", you: "Ti",
   },
+  /** Share links under public pages (components/share/ShareLinks). */
+  shareLinks: { heading: "Pošalji nekome", share: "Podeli", copy: "Kopiraj link", copied: "Kopirano" },
 };

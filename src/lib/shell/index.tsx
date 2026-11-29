@@ -9,6 +9,7 @@ const PROVIDERS: Partial<Record<Locale, React.ComponentType<{ children: React.Re
   mk: dynamic(() => import("./mk").then((m) => m.MkContent)),
   de: dynamic(() => import("./de").then((m) => m.DeContent)),
   sr: dynamic(() => import("./sr").then((m) => m.SrContent)),
+  sl: dynamic(() => import("./sl").then((m) => m.SlContent)),
 };
 
 /** A language without a shell file still works: every read falls through to the full content. */

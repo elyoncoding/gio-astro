@@ -3,7 +3,7 @@ import type { Admin } from "../en/admin";
 
 export const admin: Admin = {
   title: "Kontrolna tabla", sub: "Testeri, pozivnice, prekidači, brojke i utisci na jednom mestu.",
-  tabs: { testers: "Testeri", invites: "Pozivnice", leads: "Kontakti", switches: "Prekidači", stats: "Statistika", feedback: "Utisci" },
+  tabs: { overview: "Pregled", testers: "Testeri", invites: "Pozivnice", leads: "Kontakti", switches: "Prekidači", stats: "Statistika", feedback: "Utisci" },
   leads: {
     count: (shown: number, total: number) => `${shown} od ${total}`,
     search: "Traži ime, mejl, jezik ili test", csv: "Izvezi CSV", more: (n: number) => `Prikazano je prvih ${n}. Pretraži da suziš izbor ili izvezi celu listu.`,
@@ -32,6 +32,7 @@ export const admin: Admin = {
   saved: "Sačuvano", changedBy: (d: string) => `promenjeno ${d}`,
   range: (d: number) => `Poslednjih ${d} dana`,
   stat: { visits: "Posete", visits_7d: "Posete, poslednjih 7 dana", visits_today: "Posete danas", signed_in_visitors: "Prijavljeni posetioci", quizzes_done: "Završeni testovi", quizzes_saved: "Rezultati sačuvani na nalozima", compat_reports: "Izveštaji o kompatibilnosti", bond_checks: "Provere veze", shared_cards: "Podeljene kartice", testers: "Nalozi", invites: "Pozivnice", invites_used: "Iskorišćene pozivnice", waitlist: "Na listi čekanja", feedback_open: "Otvoreni utisci", friend_invites_sent: "Poslate pozivnice prijateljima", friend_invites_accepted: "Prihvaćene pozivnice prijatelja" },
+  ov: { visits: "Posete", leads: "Novi kontakti", leadsAll: (all: number, ok: number) => `${all} ukupno · ${ok} potvrđeno za imejl`, conversion: "Konverzija forme, %", conversionHint: (s: number, v: number) => `${s} poslato od ${v} koji su videli formu`, quizzes: "Završeni testovi", shares: "Deljenja", visitsPerDay: "Posete po danu", sources: "Odakle dolaze posetioci", languages: "Jezici", sections: "Delovi sajta", devices: "Uređaji", pages: "Ulazne stranice (datumi spojeni u *)", leadSources: "Kontakti po testu", leadLangs: "Kontakti po jeziku", shareVia: "Deljenja po kanalu", note: "Posete se broje jednom po kartici, bez kolačića. Botovi pretraživača su isključeni od 29.11.2026; izvori i uređaji se beleže od tog dana, starije posete su „unknown“.", gsc: "Google pretraga", gscOff: "Search Console još nije povezan.", gscHow: "Dodaj tajni ključ GSC_SERVICE_ACCOUNT u Supabase i daj tom service account nalogu pristup horoscop.si u Search Console.", gscErr: "Search Console nije odgovorio", gscLag: "Google daje podatke sa oko 3 dana kašnjenja", clicks: "Klikovi", impressions: "Prikazi", position: "Prosečna pozicija", clicksPerDay: "Klikovi iz Google-a po danu", imprPerDay: "Prikazi u Google-u po danu", queries: "Najčešće pretrage", gscPages: "Najbolje stranice u Google-u", countries: "Zemlje" },
   byQuiz: "Završeno po testu",
   statsNote: "Posete se broje jednom po sesiji kartice u pregledaču, bez kolačića i bez praćenja kroz druge sajtove.",
   open: "Otvoreno", resolved: "Rešeno", all: "Sve", markResolved: "Označi kao rešeno", reopen: "Ponovo otvori", del: "Obriši", confirmDelete: "Da obrišemo ovaj utisak?",

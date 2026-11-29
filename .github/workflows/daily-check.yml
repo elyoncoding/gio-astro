@@ -1,0 +1,25 @@
+# Morning check that the nightly rebuild really published today's horoscope.
+# curl in the nightly job only proves Vercel accepted the hook, not that the build passed.
+# A failed run here makes GitHub email the repository owner.
+name: Daily page check
+on:
+  schedule:
+    - cron: "40 6 * * *" # 07:40 in Skopje in winter
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  today:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Today's pages answer 200 in every language
+        run: |
+          d=$(TZ=Europe/Skopje date +%F)
+          fail=0
+          for p in "en/horoscope/aries/$d/" "mk/dneven-horoskop/oven/$d/" "de/tageshoroskop/widder/$d/" "sr/dnevni-horoskop/ovan/$d/"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 20 "https://horoscop.si/$p")
+            echo "$code $p"
+            [ "$code" = "200" ] || fail=1
+          done
+          exit $fail

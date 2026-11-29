@@ -11,7 +11,7 @@ import { isBundled } from "../src/app-mode/routes.ts";
 import { SECTION_SLUGS } from "../src/lib/i18n-routes.ts";
 
 const OUT = "out-app";
-const LOCALES = ["en", "mk", "de", "sr"];
+const LOCALES = ["en", "mk", "de", "sr", "sl"];
 fs.rmSync(OUT, { recursive: true, force: true });
 
 // Next writes the export to out/. A website export already sitting there is set aside and put back afterwards, so both can coexist.

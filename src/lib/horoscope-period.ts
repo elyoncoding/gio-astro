@@ -8,6 +8,7 @@ import { getContent } from "@/content";
 import { de } from "@/content/horoscope-period/de";
 import { en } from "@/content/horoscope-period/en";
 import { mk } from "@/content/horoscope-period/mk";
+import { sl } from "@/content/horoscope-period/sl";
 import { sr } from "@/content/horoscope-period/sr";
 import type { PeriodBank, PeriodKind, Placed, Three } from "@/content/horoscope-period/types";
 import { hash } from "@/engine/daily";
@@ -15,11 +16,11 @@ import { SKY_ZONE, addDays, houseFrom, todayIso, type Body } from "@/engine/skyd
 import { QUARTERS, aspectWeight, periodSky, type MoonDay, type PeriodEvent, type PeriodSky, type Quarter } from "@/engine/skyperiod";
 import { SIGNS, SIGN_GLYPH, type Sign } from "@/engine/zodiac";
 import { daysInMonth, formatDate, isoOf } from "./dates";
-import { HORO_LOCALES, bankFor, dayNumber, type HoroLocale } from "./horoscope";
+import { bankFor, dayNumber, horoLocale, type HoroLocale } from "./horoscope";
 import { localizedPath } from "./i18n-routes";
 import type { Block, LinkItem, NumModel } from "./numerology";
 
-export const PERIOD_BANKS: Record<HoroLocale, PeriodBank> = { en, mk, de, sr };
+export const PERIOD_BANKS: Record<HoroLocale, PeriodBank> = { en, mk, de, sr, sl };
 export const periodBank = (lang: string): PeriodBank => PERIOD_BANKS[lang as HoroLocale] ?? en;
 
 /** The first dated monthly pages. Every month from here on stays online. */
@@ -41,9 +42,12 @@ export function monthPeriod(ym: string): Period {
 export const currentWeek = (now = new Date()) => weekPeriod(todayIso(now));
 export const currentMonth = (now = new Date()) => monthPeriod(todayIso(now).slice(0, 7));
 const shiftMonth = (ym: string, n: number) => { const [y, m] = ym.split("-").map(Number); const t = y * 12 + m - 1 + n; return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`; };
-/** Months with a dated page in this build: every month since FIRST_MONTH, through next month. */
+/** From this day of the month, the month after next is published too, so it can be found and indexed before it starts. */
+export const MONTH_AHEAD_FROM_DAY = 15;
+/** Months with a dated page in this build: every month since FIRST_MONTH, through next month, and from the 15th the month after it. */
 export function publishedMonths(now = new Date()): string[] {
-  const out: string[] = []; const last = shiftMonth(todayIso(now).slice(0, 7), 1);
+  const today = todayIso(now);
+  const out: string[] = []; const last = shiftMonth(today.slice(0, 7), Number(today.slice(8, 10)) >= MONTH_AHEAD_FROM_DAY ? 2 : 1);
   for (let m = FIRST_MONTH; m <= last; m = shiftMonth(m, 1)) out.push(m);
   return out;
 }
@@ -91,7 +95,7 @@ function moonRuns(days: MoonDay[]): { sign: Sign; from: string; to: string }[] {
 
 const memo = new Map<string, PeriodReading>();
 export function periodReading(lang: string, sign: Sign, p: Period): PeriodReading {
-  const L = (HORO_LOCALES as readonly string[]).includes(lang) ? (lang as HoroLocale) : "en";
+  const L = horoLocale(lang);
   const id = `${L}|${sign}|${p.kind}|${p.start}`; const hit = memo.get(id); if (hit) return hit;
   const B = PERIOD_BANKS[L]; const D = bankFor(L); const c = getContent(L); const sky = periodSky(p.start, p.end);
   const months = c.site.months; const N = (s: Sign) => c.astro.signs[s].name; const signName = N(sign);
@@ -195,7 +199,7 @@ export function periodReading(lang: string, sign: Sign, p: Period): PeriodReadin
 
 /** Sign independent list of the period's sky, for hub pages. */
 export function skyLines(lang: string, p: Period): string[] {
-  const L = (HORO_LOCALES as readonly string[]).includes(lang) ? (lang as HoroLocale) : "en";
+  const L = horoLocale(lang);
   const B = PERIOD_BANKS[L]; const D = bankFor(L); const c = getContent(L); const sky = periodSky(p.start, p.end); const N = (s: Sign) => c.astro.signs[s].name;
   const dateW = (iso: string) => formatDate(iso, c.site.months, { year: false, weekday: D.weekdays }); const body = (b: Body) => lower(D.bodies[b]);
   const phrase = (e: PeriodEvent) => e.kind === "lunation" ? B.sky.lunation(e.eclipse ? B.eclipse[e.eclipse] : B.lunation[e.quarter], N(e.sign))

@@ -5,7 +5,7 @@ export const site: typeof En = {
   themeOn: "Мои бои: вклучени", themeOff: "Мои бои: исклучени", themeHint: "Обој ја целата страница со твојата лична палета според елементот, или врати го стандардниот изглед.",
   datePicker: { day: "Ден", month: "Месец", year: "Година", done: "Готово", placeholder: "Избери датум", title: "Датум", timePh: "Избери време", hour: "Час", minute: "Минута" },
   brand: "Horoscop",
-  language: "Јазик", languages: { en: "English", mk: "Македонски", de: "Deutsch", sr: "Srpski" },
+  language: "Јазик", languages: { en: "English", mk: "Македонски", de: "Deutsch", sr: "Srpski", sl: "Slovenščina" },
   hero: { title: ["Запознај се себеси и луѓето што ги сакаш, ", "на подлабок начин."], sub: "Дневен хороскоп, кратки тестови за личност и нумерологија, искрено и на едно место.", daily: "Прочитај го денешниот хороскоп", perks: ["Бесплатно", "Без сметка", "Тестовите почнуваат веднаш"] },
   footerCols: { astro: "Астрологија", discover: "Тестови и алатки", trust: "За нас", chart: "Направи профил", quizzes: "Сите тестови", match: "Спореди двајца луѓе", bond: "Проверка на врска за двајца", notes: "Денешна порака по знак", blurb: "Бесплатно за користење, без сметка, и секогаш ти кажуваме што е наука, а што традиција." },
   tagline: "Запознај се себеси и луѓето што ги сакаш",
@@ -19,4 +19,6 @@ export const site: typeof En = {
     unknownTime: "Не го знам часот на раѓање", optional: "незадолжително", free: "Бесплатно", locked: "Сè уште не е отклучено", unlock: "Отклучи",
     minutes: (n: number) => `${n} мин`, retake: "Повтори", you: "Ти",
   },
+  /** Share links under public pages (components/share/ShareLinks). */
+  shareLinks: { heading: "Испрати некому", share: "Сподели", copy: "Копирај линк", copied: "Копирано" },
 };

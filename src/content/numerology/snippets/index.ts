@@ -8,6 +8,10 @@ import { birthdaySnippetsSr } from "./sr-birthdays";
 import { pairSnippetsEn } from "./en-pairs";
 import { pairSnippetsDe } from "./de-pairs";
 import { pairSnippetsSr } from "./sr-pairs";
+import { snippetsSl } from "./sl";
+import { numberSnippetsSl } from "./sl-numbers";
+import { birthdaySnippetsSl } from "./sl-birthdays";
+import { pairSnippetsSl } from "./sl-pairs";
 import type { Snippet, SnippetSet } from "./types";
 export type { Snippet, SnippetSet };
 
@@ -16,5 +20,6 @@ export const SNIPPETS: Record<string, SnippetSet> = {
   en: { ...snippetsEn, ...birthdaySnippetsEn, ...pairSnippetsEn },
   de: { ...snippetsDe, ...birthdaySnippetsDe, ...pairSnippetsDe },
   sr: { ...snippetsSr, ...numberSnippetsSr, ...birthdaySnippetsSr, ...pairSnippetsSr },
+  sl: { ...snippetsSl, ...numberSnippetsSl, ...birthdaySnippetsSl, ...pairSnippetsSl },
 };
 export const pageSnippet = (lang: string, key: string): Snippet | undefined => SNIPPETS[lang]?.[key];

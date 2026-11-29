@@ -1,0 +1,57 @@
+import type * as En from "../../en/systems/lots";
+/** Part of Fortune / Spirit and numerology extras: lens info, labels and one-line readings. */
+export const metaExtra: typeof En.metaExtra = {
+  arabic: { name: "Del sreče", short: "Deli", evidence: "astronomy",
+    what: "Deli so točke, ki nastanejo iz treh delov tvoje karte. Prvi so jih uporabljali helenistični astrologi, nadgradili pa so jih perzijski in arabski astrologi, zato jim pravimo arabski deli. Sreča se bere kot mesto, kjer se ti življenje zdi lahko in ti ničesar ne manjka, Duh pa kot tisto, za čimer se odločiš iti.",
+    inputs: "Datum, točna ura in kraj rojstva (za ascendent).",
+    method: "Dnevno rojstvo (Sonce nad obzorjem): Sreča = ascendent + Luna − Sonce, Duh = ascendent + Sonce − Luna. Pri nočnem rojstvu formuli zamenjata mesti, kot sta to počela Vettius Valens in Paulus Alexandrinus. Sonce, Luna in ascendent so izračunani iz natančnih astronomskih podatkov za trenutek tvojega rojstva.",
+    sources: [] },
+  numextra: { name: "Števila tega meseca", short: "Še več števil", evidence: "popular",
+    what: "Še tri števila iz pitagorejske numerologije: število zrelosti (to, kar postajaš nekje po štiridesetem letu), osebni mesec in osebni dan. Rojstni dan 13., 14., 16. ali 19. v mesecu se imenuje dan karmičnega dolga in se bere kot lekcija, ki se vrača, dokler se je ne naučiš.",
+    inputs: "Datum rojstva, polno rojstno ime in današnji datum.",
+    method: "Zrelost = življenjska pot + število izraza, skrčeno (11, 22 in 33 ostanejo). Osebni mesec = osebno leto + koledarski mesec, skrčeno. Osebni dan = osebni mesec + dan v mesecu, skrčeno. Vse se sproti izračuna iz današnjega datuma.",
+    sources: [] },
+};
+export const uiExtra: typeof En.uiExtra = {
+  fortune: "Del sreče",
+  spirit: "Del duha",
+  dayBirth: "Dnevno rojstvo: Sonce je bilo nad obzorjem",
+  nightBirth: "Nočno rojstvo: Sonce je bilo pod obzorjem",
+  lotsNeedTime: "Dodaj točno uro in kraj rojstva, da vidiš svoje dele.",
+  lotsNeedTimeValue: "Potrebna je ura rojstva",
+  maturity: "Število zrelosti",
+  maturityNoName: "Dodaj polno rojstno ime, da vidiš število zrelosti.",
+  personalMonth: "Osebni mesec",
+  personalDay: "Osebni dan",
+  karmicDebt: (n: number) => `Dan karmičnega dolga ${n}`,
+  karmicDebtText: { 13: "Trdo delo se obrestuje šele, ko nehaš iskati bližnjico.", 14: "Svoboda deluje najbolje ob nekaj trdnih navadah.", 16: "Ponos se zlomi, da lahko zraste nekaj iskrenejšega.", 19: "Lekcija je v tem, da vse nosiš sam; izhod je, da prosiš za pomoč." },
+  fromBirthNameDate: "tvojega datuma rojstva, imena in današnjega datuma",
+};
+export const fortune: typeof En.fortune = {
+  aries: "Lahkotnost pride, ko stvari sprožiš sam in narediš prvo potezo.",
+  taurus: "Lahkotnost pride skozi stanovitno udobje, dobro hrano in stvari, ki se jih lahko dotakneš.",
+  gemini: "Lahkotnost pride skozi pogovor, kratke poti in učenje sproti.",
+  cancer: "Lahkotnost pride iz doma, družine in ljudi, ki so ti kot domači.",
+  leo: "Lahkotnost pride, ko te vidijo, ko nekaj ustvarjaš in ko se zabavaš.",
+  virgo: "Lahkotnost pride iz koristnega, dobro opravljenega dela in mirnega vsakdana.",
+  libra: "Lahkotnost pride skozi partnerje, poštene dogovore in lepe kraje.",
+  scorpio: "Lahkotnost pride iz globine: skupni denar, zaupanje in prava bližina.",
+  sagittarius: "Lahkotnost pride s potovanji, študijem in veliko sliko, v katero verjameš.",
+  capricorn: "Lahkotnost pride iz dolgoročnih ciljev, strukture in zasluženega spoštovanja.",
+  aquarius: "Lahkotnost pride skozi prijatelje, skupine in zamisli pred svojim časom.",
+  pisces: "Lahkotnost pride v tišini, v umetnosti in v pomoči brez preračunavanja.",
+};
+export const spirit: typeof En.spirit = {
+  aries: "Izbiraš pogum in želiš biti prvi.",
+  taurus: "Izbiraš, da zgradiš nekaj, kar traja.",
+  gemini: "Izbiraš radovednost in veliko odprtih vrat.",
+  cancer: "Izbiraš, da skrbiš za svoje in jih varuješ.",
+  leo: "Izbiraš, da vodiš in da vse skupaj zasije.",
+  virgo: "Izbiraš, da stvari izboljšuješ, podrobnost za podrobnostjo.",
+  libra: "Izbiraš ravnovesje in pravega partnerja.",
+  scorpio: "Izbiraš resnico, tudi ko stane.",
+  sagittarius: "Izbiraš smisel in široka obzorja.",
+  capricorn: "Izbiraš mojstrstvo in ime, ki si ga prislužiš.",
+  aquarius: "Izbiraš spremembo in svojo pot.",
+  pisces: "Izbiraš vero, prijaznost in domišljijo.",
+};

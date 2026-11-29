@@ -13,6 +13,7 @@ export const LOCALE_META: Record<(typeof LOCALES)[number], { hreflang: string; o
   mk: { hreflang: "mk", og: "mk_MK", name: "Македонски" },
   de: { hreflang: "de", og: "de_DE", name: "Deutsch" },
   sr: { hreflang: "sr", og: "sr_RS", name: "Srpski" },
+  sl: { hreflang: "sl", og: "sl_SI", name: "Slovenščina" },
 };
 /** True only on a build made with NEXT_PUBLIC_BETA=1. The private beta is over, so normal builds index the app's open tools. */
 export const betaOn = process.env.NEXT_PUBLIC_BETA === "1";

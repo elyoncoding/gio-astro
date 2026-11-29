@@ -57,3 +57,7 @@ android/keystore.properties
 *.p12
 DerivedData/
 /.out-site-parked/
+# local Claude Code settings hold access tokens: never commit them
+.claude/settings.local.json
+.claude/reports/
+.claude/dns-backup-*.json

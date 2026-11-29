@@ -32,7 +32,7 @@ export const nav: Nav = {
     tests: {
       label: "Tests",
       allHref: "/quizzes/", allTitle: "Alle Tests", allDesc: "Such dir einen aus, je ein bis drei Minuten",
-      play: { href: "/play/", title: "Play-Mirror-Spiele", desc: "Verhalten statt Selbstbild: Risiko, Vertrauen, Geduld, Fokus" },
+      play: { href: "/play/", title: "Spiele", desc: "Verhalten statt Selbstbild: Risiko, Vertrauen, Geduld, Fokus" },
       deep: { href: "/deep/", title: "Tiefenlesung", desc: "Schwere Entscheidungen und Bauchgefühl, passt sich dir an" },
     },
     bonds: {

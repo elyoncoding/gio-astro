@@ -2,14 +2,17 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 
 const read = (page: string) => readFileSync(`src/app/[lang]/${page}/page.tsx`, "utf8");
-/** The page functions of a legal page, by language. */
+/** The page functions of a legal page, by language. Slovenian lives in src/content/sl/legal.tsx, one function per page. */
+const SL = readFileSync("src/content/sl/legal.tsx", "utf8");
+const SL_FN: Record<string, string> = { privacy: "PrivacySl", terms: "TermsSl", promise: "PromiseSl", learn: "LearnSl" };
 function byLang(page: string) {
   const src = read(page);
   const part = (from: string, to: string) => src.slice(src.indexOf(`function ${from}`), src.indexOf(to));
-  return { en: part("PageEn", "function PageMk"), mk: part("PageMk", "function PageDe"), de: part("PageDe", "function PageSr"), sr: part("PageSr", "export default") };
+  const sl = SL.slice(SL.indexOf(`function ${SL_FN[page]}`)); const end = sl.indexOf("\nexport function", 1);
+  return { en: part("PageEn", "function PageMk"), mk: part("PageMk", "function PageDe"), de: part("PageDe", "function PageSr"), sr: part("PageSr", "export default"), sl: end > 0 ? sl.slice(0, end) : sl };
 }
 const privacy = byLang("privacy");
-const LANGS = ["en", "mk", "de", "sr"] as const;
+const LANGS = ["en", "mk", "de", "sr", "sl"] as const;
 
 describe("privacy page", () => {
   for (const l of LANGS) {
@@ -33,7 +36,7 @@ describe("privacy page", () => {
     expect(sql).toContain("public.waitlist where created_at < now() - interval '24 months'");
     expect(sql).toContain("public.events where created_at < now() - interval '14 months'");
     expect(sql).toContain("now() + interval '30 days'");
-    const said = { en: ["24 months", "24 hours", "14 months", "30 days"], mk: ["24 месеци", "24 часа", "14 месеци", "30 дена"], de: ["24 Monate", "24 Stunden", "14 Monate", "30 Tage"], sr: ["24 meseca", "24 sata", "14 meseci", "30 dana"] };
+    const said = { en: ["24 months", "24 hours", "14 months", "30 days"], mk: ["24 месеци", "24 часа", "14 месеци", "30 дена"], de: ["24 Monate", "24 Stunden", "14 Monate", "30 Tage"], sr: ["24 meseca", "24 sata", "14 meseci", "30 dana"], sl: ["24 mesecev", "24 ur", "14 mesecev", "30 dneh"] };
     for (const l of LANGS) for (const s of said[l]) expect(privacy[l], `${l} ${s}`).toContain(s);
   });
   it("says the email depends on the bot check and never goes to an unsubscribed address", () => {
@@ -45,12 +48,15 @@ describe("privacy page", () => {
     expect(privacy.de).toContain("nie an eine Adresse, die sich abgemeldet hat");
     expect(privacy.sr).toContain("samo ako je provera protiv botova");
     expect(privacy.sr).toContain("nikad na adresu koja se odjavila");
+    expect(privacy.sl).toContain("le, če je spodaj opisano preverjanje proti robotom uspešno");
+    expect(privacy.sl).toContain("nikoli na naslov, ki se je odjavil");
   });
   it("explains double opt-in, which only counts once the link is clicked", () => {
     expect(privacy.en).toContain("only that click counts as consent");
     expect(privacy.mk).toContain("само тој клик се смета за согласност");
     expect(privacy.de).toContain("Double-Opt-in");
     expect(privacy.sr).toContain("samo taj klik se računa kao saglasnost");
+    expect(privacy.sl).toContain("šele ta klik šteje kot privolitev");
   });
 });
 
@@ -65,7 +71,7 @@ describe("promise page", () => {
 describe("terms page", () => {
   const terms = byLang("terms");
   for (const l of LANGS) it(`${l}: says how the full result opens, with no stray country`, () => {
-    expect(terms[l]).toMatch(/name and email|име и е-пошта|Name und E-Mail|ime i mejl/);
+    expect(terms[l]).toMatch(/name and email|име и е-пошта|Name und E-Mail|ime i mejl|ime in e-poštni naslov/);
     expect(terms[l]).not.toMatch(/Poland|Polen/);
     expect(terms[l]).toContain(`/${l}/privacy/`);
   });

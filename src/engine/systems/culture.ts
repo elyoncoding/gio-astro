@@ -24,7 +24,7 @@ const TZ_COUNTRY: Record<string, string> = {
   "Africa/Cairo": "EG",
 };
 const COUNTRY_REGION: Record<string, Region> = {
-  MK: "mk", RS: "balkan", BG: "balkan", ME: "balkan", BA: "balkan", HR: "balkan", SI: "balkan",
+  MK: "mk", RS: "balkan", BG: "balkan", ME: "balkan", BA: "balkan", HR: "balkan", SI: "slavic",
   GR: "orthodox", RO: "orthodox", CY: "orthodox", GE: "orthodox", MD: "orthodox",
   RU: "slavic", UA: "slavic", BY: "slavic", PL: "slavic", CZ: "slavic", SK: "slavic",
   CN: "east-asia", TW: "east-asia", HK: "east-asia", MO: "east-asia", SG: "east-asia", KR: "east-asia", KP: "east-asia", VN: "east-asia", JP: "japan",
@@ -32,7 +32,14 @@ const COUNTRY_REGION: Record<string, Region> = {
   NO: "nordic", SE: "nordic", DK: "nordic", IS: "nordic", FO: "nordic", FI: "nordic", IE: "celtic", GB: "celtic",
   MX: "mesoamerica", GT: "mesoamerica", BZ: "mesoamerica", HN: "mesoamerica", SV: "mesoamerica", EG: "egypt",
 };
-const LANG_REGION: Record<string, Region> = { mk: "mk", sr: "balkan", bg: "balkan", hr: "balkan", bs: "balkan", sl: "balkan", el: "orthodox", ro: "orthodox", ru: "slavic", uk: "slavic", be: "slavic", pl: "slavic", cs: "slavic", sk: "slavic", zh: "east-asia", ko: "east-asia", vi: "east-asia", ja: "japan", hi: "south-asia", ne: "south-asia", bn: "south-asia", ta: "south-asia", te: "south-asia", mr: "south-asia", no: "nordic", nb: "nordic", nn: "nordic", sv: "nordic", da: "nordic", is: "nordic", fi: "nordic", ga: "celtic", cy: "celtic", gd: "celtic", ar: "global" };
+const LANG_REGION: Record<string, Region> = { mk: "mk", sr: "balkan", bg: "balkan", hr: "balkan", bs: "balkan", sl: "slavic", el: "orthodox", ro: "orthodox", ru: "slavic", uk: "slavic", be: "slavic", pl: "slavic", cs: "slavic", sk: "slavic", zh: "east-asia", ko: "east-asia", vi: "east-asia", ja: "japan", hi: "south-asia", ne: "south-asia", bn: "south-asia", ta: "south-asia", te: "south-asia", mr: "south-asia", no: "nordic", nb: "nordic", nn: "nordic", sv: "nordic", da: "nordic", is: "nordic", fi: "nordic", ga: "celtic", cy: "celtic", gd: "celtic", ar: "global" };
+
+/**
+ * Name days and folk feasts come from the Macedonian Orthodox calendar (feasts.ts). Slovenia is mostly Catholic and there is no
+ * Catholic calendar here yet, so a Slovenian reader gets neither: Slovenia counts as Slavic, not Balkan, and the cards are left out.
+ */
+const NO_ORTHODOX_CALENDAR: ReadonlySet<string> = new Set(["sl"]);
+export const showsOrthodoxCalendar = (locale?: string | null) => !locale || !NO_ORTHODOX_CALENDAR.has(locale);
 
 export const countryOfTz = (tz?: string | null): string | null => (tz ? TZ_COUNTRY[tz] ?? null : null);
 export const regionOfCountry = (cc: string | null): Region => (cc ? COUNTRY_REGION[cc] ?? "global" : "global");

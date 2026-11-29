@@ -50,11 +50,18 @@ function srUnit(x: number, v: number): string {
   const t = r % 100; const u = r % 10;
   return t >= 11 && t <= 14 ? many : u === 1 ? one : u >= 2 && u <= 4 ? few : many;
 }
+const SL_UNITS: Record<number, [string, string, string, string]> = { 1e12: ["bilijon", "bilijona", "bilijoni", "bilijonov"], 1e9: ["milijarda", "milijardi", "milijarde", "milijard"], 1e6: ["milijon", "milijona", "milijoni", "milijonov"] };
+/** Slovenian has a dual: 1 milijarda, 2 milijardi, 3 milijarde, 12 milijard. A decimal reads like a fraction of one: 2,5 milijona, 1,2 milijarde. */
+function slUnit(x: number, v: number): string {
+  const [one, two, few, many] = SL_UNITS[v]; const r = x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+  if (!Number.isInteger(r)) return v === 1e9 ? "milijarde" : two;
+  const t = r % 100; return t === 1 ? one : t === 2 ? two : t === 3 || t === 4 ? few : many;
+}
 /** Short human number: 1.2 million, 34 billion. */
 export function bigNumber(n: number, locale: string): string {
-  const mk = locale === "mk"; const sr = locale === "sr"; const tag = intlLocale(locale);
+  const mk = locale === "mk"; const sr = locale === "sr"; const sl = locale === "sl"; const tag = intlLocale(locale);
   const units: [number, string, string][] = [[1e12, "trillion", "трилиони"], [1e9, "billion", "милијарди"], [1e6, "million", "милиони"]];
   const deU: Record<number, string> = { 1e12: "Billionen", 1e9: "Milliarden", 1e6: "Millionen" };
-  for (const [v, en, m] of units) if (n >= v) return `${(n / v).toLocaleString(tag, { maximumFractionDigits: n / v < 10 ? 1 : 0 })} ${mk ? m : sr ? srUnit(n / v, v) : locale === "de" ? deU[v] : en}`;
+  for (const [v, en, m] of units) if (n >= v) return `${(n / v).toLocaleString(tag, { maximumFractionDigits: n / v < 10 ? 1 : 0 })} ${mk ? m : sr ? srUnit(n / v, v) : sl ? slUnit(n / v, v) : locale === "de" ? deU[v] : en}`;
   return Math.round(n).toLocaleString(tag);
 }

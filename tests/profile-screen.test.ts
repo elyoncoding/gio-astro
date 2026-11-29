@@ -14,6 +14,7 @@ import type { StoredPerson } from "@/lib/store";
 import { ProfileGate, ReadingGate } from "@/components/profile/ProfileGate";
 import { Fold } from "@/components/profile/parts";
 import { gateView } from "@/components/lead/LeadGate";
+import { sLoc as slLoc } from "@/content/horoscope/sl-cases";
 
 vi.mock("@/components/lead/LeadGate", async (real) => ({
   ...(await real<typeof import("@/components/lead/LeadGate")>()),
@@ -40,8 +41,8 @@ describe("previews on the profile screens", () => {
     const c = getContent(l); const p = buildProfile({ ...birth, quiz: {} });
     it(`${l}: a birth date alone gives a headline and a real paragraph`, () => {
       const t = skyTeaser(p, c);
-      // Serbian declines the sign after "u" (Vaga, u Vagi), so it compares the stem.
-      expect(t.title).toContain(l === "sr" ? c.astro.signs[p.sun].name.slice(0, 3) : c.astro.signs[p.sun].name); expect(t.text.length).toBeGreaterThan(25);
+      // Serbian declines the sign after "u" (Vaga, u Vagi), so it compares the stem. Slovenian declines it after "v" (Tehtnica, v Tehtnici), so it wants that form.
+      expect(t.title).toContain(l === "sr" ? c.astro.signs[p.sun].name.slice(0, 3) : l === "sl" ? `v ${slLoc(c.astro.signs[p.sun].name)}` : c.astro.signs[p.sun].name); expect(t.text.length).toBeGreaterThan(25);
     });
     it(`${l}: every reading a sheet can open has a preview`, () => {
       for (const k of LENS_KEYS) {
@@ -143,7 +144,7 @@ describe("copy around the profile", () => {
     });
     it(`${l}: is honest about what a lead keeps`, () => {
       const t = JSON.stringify(c.systems.how.privacy) + c.systems.how.principles[4].text;
-      expect(t).toMatch(/email|E-Mail|е-пошта/); expect(t).not.toMatch(/nothing is uploaded|nichts hochgeladen|ништо не се испраќа/i);
+      expect(t).toMatch(/email|E-Mail|е-пошта|e-naslov/); expect(t).not.toMatch(/nothing is uploaded|nichts hochgeladen|ништо не се испраќа/i);
     });
     it(`${l}: uses the reader word on the screens this file covers`, () => {
       const t = JSON.stringify([c.ui.myProfile, c.book.intro("x", 3), c.book.lensCount(3), c.lensUi, c.systems.how.lensesTitle, c.systems.ui.extraTitle, c.systems.ui.extraNote]);

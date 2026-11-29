@@ -10,9 +10,10 @@ import { SITE_URL } from "@/lib/site-url";
 import { inviteMessage } from "@/content/en/admin";
 import { useAdminText } from "./text";
 import { Leads } from "./Leads";
+import { Overview } from "./Overview";
 
-type Tab = "testers" | "invites" | "leads" | "switches" | "stats" | "feedback";
-const TABS: Tab[] = ["testers", "invites", "leads", "switches", "stats", "feedback"];
+type Tab = "overview" | "testers" | "invites" | "leads" | "switches" | "stats" | "feedback";
+const TABS: Tab[] = ["overview", "testers", "invites", "leads", "switches", "stats", "feedback"];
 type Tester = { user_id: string; email: string; display_name: string | null; role: string | null; joined_at: string; last_sign_in_at: string | null; last_seen_at: string | null; profile_fields: number; profile_total: number; quizzes_done: number; people_saved: number; feedback_count: number };
 type Invite = { email: string; note: string | null; used_at: string | null; created_at: string };
 type Wait = { id: string; email: string; locale: string | null; source: string | null; created_at: string };
@@ -36,7 +37,7 @@ export function useIsAdmin(): { ready: boolean; admin: boolean } {
 export function AdminPanel() {
   const a = useAccount(); const { c, locale } = useContent(); const T = useAdminText(); const h = useHref(); const B = c.ui.beta;
   const { ready, admin } = useIsAdmin();
-  const [tab, setTab] = useState<Tab>(() => { const t = (typeof window === "undefined" ? "" : location.hash.slice(1)) as Tab; return TABS.includes(t) ? t : "testers"; });
+  const [tab, setTab] = useState<Tab>(() => { const t = (typeof window === "undefined" ? "" : location.hash.slice(1)) as Tab; return TABS.includes(t) ? t : "overview"; });
   const go = (t: Tab) => { setTab(t); history.replaceState(null, "", `#${t}`); };
   const [testers, setTesters] = useState<Tester[] | null>(null);
   const [openFb, setOpenFb] = useState(0);
@@ -64,6 +65,7 @@ export function AdminPanel() {
           ))}
         </div>
       </div>
+      {tab === "overview" && <Overview />}
       {tab === "testers" && <Testers testers={testers} me={a.user.id} fmt={fmt} reload={loadTesters} />}
       {tab === "invites" && <Invites fmt={fmt} testers={testers} />}
       {tab === "leads" && <Leads fmt={fmt} />}

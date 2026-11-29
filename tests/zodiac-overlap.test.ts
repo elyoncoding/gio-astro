@@ -6,7 +6,7 @@ import { getContent } from "../src/content";
 import { localizedPath } from "../src/lib/i18n-routes";
 
 /** Twelve sign profiles in three languages are an easy place to fall into a template: each page must stand on its own. */
-const LANGS = ["en", "mk", "de", "sr"] as const;
+const LANGS = ["en", "mk", "de", "sr", "sl"] as const;
 const MIN_WORDS = 1500;
 const MAX_JACCARD = 0.1; // share of 5 word shingles two pages may have in common
 const DAILY_MIN = 150, DAILY_MAX = 200;
