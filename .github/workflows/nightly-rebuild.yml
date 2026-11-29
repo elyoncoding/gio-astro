@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "10 23 * * *" # 00:10 in Skopje in winter, 01:10 in summer
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   rebuild:
     runs-on: ubuntu-latest
