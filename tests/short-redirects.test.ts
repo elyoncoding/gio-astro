@@ -9,11 +9,11 @@ const to = (p: string) => { const r = beforeFs.find((x) => x.status && x.src && 
 describe("guessable short URLs", () => {
   it("/login/ goes to the account page on the log-in tab", () => {
     expect(to("/login/")).toBe("/en/account/?tab=login"); expect(to("/login")).toBe("/en/account/?tab=login");
-    for (const l of ["en", "mk", "de", "sr"]) expect(to(`/${l}/login/`)).toBe(`/${l}/account/?tab=login`);
+    for (const l of ["en", "mk", "de", "sr", "sl"]) expect(to(`/${l}/login/`)).toBe(`/${l}/account/?tab=login`);
   });
   it("/contact/ goes to the privacy page, which lists the contact address", () => {
     expect(to("/contact/")).toBe("/en/privacy/");
-    for (const l of ["en", "mk", "de", "sr"]) expect(to(`/${l}/contact/`)).toBe(`/${l}/privacy/`);
+    for (const l of ["en", "mk", "de", "sr", "sl"]) expect(to(`/${l}/contact/`)).toBe(`/${l}/privacy/`);
     expect(readFileSync("src/app/[lang]/privacy/page.tsx", "utf8")).toContain("contact@horoscop.si");
   });
   it("targets are real pages", () => { expect(existsSync("src/app/[lang]/account/page.tsx")).toBe(true); expect(existsSync("src/app/[lang]/privacy/page.tsx")).toBe(true); });

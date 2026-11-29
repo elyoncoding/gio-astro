@@ -1,16 +1,18 @@
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { addDays } from "@/engine/skyday";
 import { SIGNS } from "@/engine/zodiac";
 import { LOCALES } from "@/content";
 import { reading } from "@/lib/horoscope";
 import { PERIOD_BANKS, monthPeriod, periodBlocks, periodHub, periodReading, skyLines, type Period } from "@/lib/horoscope-period";
-import { SL_SIGN_SLUGS, ROUTE_LOCALES, localizedPath, parsePath, routeAlternates, switchLocale } from "@/lib/i18n-routes";
-import { PARTIAL_LOCALES, inPartialScope, partialPaths } from "@/lib/partial-scope";
+import { SIGN_SLUGS, ROUTE_LOCALES, localizedPath, parsePath, routeAlternates, switchLocale } from "@/lib/i18n-routes";
+import { formatDate } from "@/lib/dates";
+import { getContent } from "@/content";
+import { bAcc } from "@/content/horoscope/sl-cases";
 import { languageAlternates } from "@/lib/seo";
 import sitemap from "@/app/sitemap";
 
-/** The Slovenian test: a small, self-contained set of pages. These tests pin its scope (nothing leaks to other pages) and hold its copy to the same rules as the full languages. */
+/** Slovenian, a full locale since it outgrew the test of the daily and monthly pages. The URLs of that test stay, and its copy rules now cover the whole locale. */
 const strings = (v: unknown, out: string[] = []): string[] => { if (typeof v === "string") out.push(v); else if (Array.isArray(v)) v.forEach((x) => strings(x, out)); else if (v && typeof v === "object") Object.values(v).forEach((x) => strings(x, out)); return out; };
 const SEAMS = /undefined|null|NaN|\[object|function|=>|\$\{|\s{2}| [,.:;!?]|,,|\.\.|^\s|\s$/;
 const words = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
@@ -21,51 +23,44 @@ const days = (from: string, n: number) => Array.from({ length: n }, (_, i) => ad
 const GENDERED = /.{0,50}(?:\b(?:si|boš|bom|smo|ste)\s+\p{L}+(?:il|el|al|ul|dal|bil|šel|vzel|rekel)a?\b|\brad\b|(?<!en )\bsam\b|\bpripravljen\b|\bprepričan\b|\butrujen\b|\bzadovoljen\b).{0,30}/iu;
 const DASHES = /[\u2013\u2014]/;
 
-describe("scope of the Slovenian test", () => {
-  it("is not a full locale", () => {
-    expect([...PARTIAL_LOCALES]).toEqual(["sl"]);
-    expect(LOCALES as readonly string[]).not.toContain("sl");
-    expect(ROUTE_LOCALES as readonly string[]).not.toContain("sl");
+describe("Slovenian as a full locale", () => {
+  const TEST_PAGES = ["/horoscope/", "/monthly-horoscope/", ...SIGNS.flatMap((s) => [`/horoscope/${s}/`, `/monthly-horoscope/${s}/`])];
+  it("is a locale like the others", () => {
+    expect(LOCALES as readonly string[]).toContain("sl");
+    expect(ROUTE_LOCALES as readonly string[]).toContain("sl");
+    expect(existsSync("src/app/sl"), "the old partial folder").toBe(false);
   });
-  it("serves exactly the home, both hubs and 12 signs of each", () => {
-    expect(partialPaths().length).toBe(1 + 2 * 13);
-    expect(new Set(partialPaths()).size).toBe(27);
-  });
-  it("has a route file for each of its pages and no others", () => {
-    for (const f of ["layout", "page"]) expect(existsSync(`src/app/sl/${f}.tsx`), f).toBe(true);
-    for (const d of ["dnevni-horoskop", "mesecni-horoskop"]) for (const f of [`${d}/page.tsx`, `${d}/[sign]/page.tsx`]) expect(existsSync(`src/app/sl/${f}`), f).toBe(true);
-  });
-  it("builds Slovenian URLs and reads them back", () => {
+  it("keeps every URL the Slovenian test published", () => {
     expect(localizedPath("sl", "/horoscope/taurus/")).toBe("/sl/dnevni-horoskop/bik/");
     expect(localizedPath("sl", "/monthly-horoscope/gemini/")).toBe("/sl/mesecni-horoskop/dvojcka/");
     expect(localizedPath("sl", "/monthly-horoscope/")).toBe("/sl/mesecni-horoskop/");
-    for (const p of partialPaths().filter((x) => x !== "/")) expect(parsePath(localizedPath("sl", p))).toEqual(["sl", p]);
-    expect(new Set(Object.values(SL_SIGN_SLUGS)).size).toBe(12);
+    for (const p of TEST_PAGES) expect(parsePath(localizedPath("sl", p))).toEqual(["sl", p]);
+    expect(new Set(Object.values(SIGN_SLUGS.sl)).size).toBe(12);
   });
-  it("offers sl hreflang on exactly those pages and on no others", () => {
-    for (const p of partialPaths().filter((x) => x !== "/")) { expect(routeAlternates(p).sl, p).toBe(localizedPath("sl", p)); expect(languageAlternates(p).sl, p).toBeTruthy(); }
-    for (const p of ["/", "/pricing/", "/weekly-horoscope/", "/horoscope-2027/", "/horoscope/aries/2026-11-27/", "/monthly-horoscope/aries/2026-11/", "/numerology/", "/blog/", "/zodiac/aries/", "/moon-calendar/", "/zodiac-compatibility/"]) {
-      expect(inPartialScope("sl", p), p).toBe(false); expect(routeAlternates(p).sl, p).toBeUndefined(); expect(languageAlternates(p).sl, p).toBeUndefined();
+  it("is named in the hreflang of every page, and the language switch leads to the same page", () => {
+    for (const p of [...TEST_PAGES, "/", "/pricing/", "/weekly-horoscope/", "/horoscope-2027/", "/horoscope/aries/2026-11-27/", "/numerology/", "/blog/", "/zodiac/aries/", "/moon-calendar/", "/sign-compatibility/"]) {
+      expect(routeAlternates(p).sl, p).toBe(localizedPath("sl", p)); expect(languageAlternates(p).sl, p).toBe(localizedPath("sl", p));
     }
-  });
-  it("the language switch leads to the Slovenian page when there is one, else to its home", () => {
     expect(switchLocale("/en/horoscope/taurus/", "sl")).toBe("/sl/dnevni-horoskop/bik/");
     expect(switchLocale("/mk/mesecen-horoskop/", "sl")).toBe("/sl/mesecni-horoskop/");
-    expect(switchLocale("/en/pricing/", "sl")).toBe("/sl/");
+    expect(switchLocale("/en/pricing/", "sl")).toBe("/sl/cene/");
     expect(switchLocale("/sl/dnevni-horoskop/rak/", "de")).toBe("/de/tageshoroskop/krebs/");
     expect(switchLocale("/sl/dnevni-horoskop/rak/", "en")).toBe("/en/horoscope/cancer/");
   });
-  it("lists its 27 pages in the sitemap, each once, the pairs with the full hreflang set", () => {
-    const e = sitemap().filter((x) => new URL(x.url).pathname.startsWith("/sl/"));
-    expect(e.length).toBe(27); expect(new Set(e.map((x) => x.url)).size).toBe(27);
-    for (const x of e) { const path = new URL(x.url).pathname; if (path === "/sl/") continue; const l = x.alternates!.languages as Record<string, string>; expect(Object.keys(l).sort(), x.url).toEqual(["de", "en", "mk", "sl", "sr", "x-default"]); expect(l.sl).toBe(x.url); }
-    // every language-version of an sl pair lists the sl page too, and no other core page names sl
-    const core = sitemap().filter((x) => !new URL(x.url).pathname.startsWith("/sl/") && x.alternates && "sl" in (x.alternates.languages as object));
-    expect(core.length).toBe(4 * 26);
+  it("lists as many pages as English in the sitemap, each with the full hreflang set", () => {
+    const all = sitemap(); const e = all.filter((x) => new URL(x.url).pathname.startsWith("/sl/"));
+    expect(e.length).toBe(all.filter((x) => new URL(x.url).pathname.startsWith("/en/")).length);
+    for (const x of e) { const l = x.alternates!.languages as Record<string, string>; expect(Object.keys(l).sort(), x.url).toEqual(["de", "en", "mk", "sl", "sr", "x-default"]); expect(l.sl).toBe(x.url); }
   });
-  it("keeps the Slovenian layout free of the account and app chrome", () => {
-    const src = readFileSync("src/app/sl/layout.tsx", "utf8");
-    for (const w of ["AccountBoot", "BetaGate", "LocaleContent", "PrintKit"]) expect(src.includes(w), w).toBe(false);
+  it("writes dates the Slovenian way: the month after a day is genitive", () => {
+    const M = getContent("sl").site.months;
+    expect(formatDate("2026-10-31", M)).toBe("31. oktobra 2026");
+    expect(formatDate("2027-03-05", M, { year: false })).toBe("5. marca");
+    expect(formatDate("2027-01-01", M, { weekday: getContent("sl").site.weekdays })).toBe("petek, 1. januarja 2027");
+  });
+  it("declines the Moon like the planets after a verb that takes the accusative", () => {
+    expect(bAcc("Luna")).toBe("Luno"); expect(bAcc("Venera")).toBe("Venero"); expect(bAcc("Mars")).toBe("Mars");
+    expect(getContent("sl").ui.today.transit("Saturn", "izziva", "Luna")).toBe("Saturn izziva Luno v tvoji karti");
   });
 });
 
@@ -88,7 +83,7 @@ describe("Slovenian daily horoscope", () => {
       const r = reading("sl", s, d);
       for (const x of strings(r)) { if (SEAMS.test(x)) bad.push(`seam ${s} ${d}: ${x}`); if (DASHES.test(x)) bad.push(`dash ${s} ${d}: ${x}`); const g = x.match(GENDERED); if (g) bad.push(`gender ${s} ${d}: ${g[0]}`); }
       if (r.description.length < 80 || r.description.length > 158) bad.push(`description ${s} ${d} (${r.description.length})`);
-      if (!/\d{1,2}\. (januar|februar|marec|april|maj|junij|julij|avgust|september|oktober|november|december) \d{4}/.test(r.title)) bad.push(`title ${s} ${d}: ${r.title}`);
+      if (!/\d{1,2}\. (januarja|februarja|marca|aprila|maja|junija|julija|avgusta|septembra|oktobra|novembra|decembra) \d{4}/.test(r.title)) bad.push(`title ${s} ${d}: ${r.title}`);
     }
     expect(bad).toEqual([]);
   }, 300_000);
@@ -131,7 +126,7 @@ describe("Slovenian monthly horoscope", () => {
     }
     expect(bad).toEqual([]);
   }, 300_000);
-  it("links the monthly hub only to pages the Slovenian test has", () => {
+  it("links the monthly hub only to Slovenian pages", () => {
     const hub = periodHub("sl", MONTHS[0], "/monthly-horoscope/");
     for (const l of hub.related ?? []) expect(l.href.startsWith("/sl/"), l.href).toBe(true);
   });

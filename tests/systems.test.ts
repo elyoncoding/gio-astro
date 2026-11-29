@@ -128,7 +128,7 @@ describe("Pair extras, voice layer and cards", () => {
   const a = P("1998-05-06", "10:30", "Gjorgji Delev"), b = P("1997-11-20", null, "Ana Petrova");
   const sa = computeSystems(a, { firstName: "Goce" }), sb = computeSystems(b, { firstName: "Ana" });
   it("pair extras are bounded and deterministic", () => { const x = pairExtras(a, sa, b, sb); expect(x.harmony).toBeGreaterThanOrEqual(20); expect(x.spark).toBeLessThanOrEqual(95); expect(pairExtras(a, sa, b, sb)).toEqual(x); });
-  for (const loc of ["en", "mk", "de", "sr"] as const) {
+  for (const loc of ["en", "mk", "de", "sr", "sl"] as const) {
     const c = contents[loc];
     it(`[${loc}] every voice line carries at least one why`, () => {
       const lines = [...profileSummary({ c, p: a, sys: sa, name: "Goce", placeName: "Skopje" }), ...Object.values(bookOpeners({ c, p: a, sys: sa, name: "Goce" }, "x")), ...Object.values(bondOpeners({ c, p: a, sys: sa, name: "Goce" }, { c, p: b, sys: sb, name: "Ana" })),
@@ -140,6 +140,8 @@ describe("Pair extras, voice layer and cards", () => {
     });
     it(`[${loc}] every system card builds with text`, () => {
       const cards = buildSystemCards(b, sb, c, { placeName: "Skopje", firstName: "Ana", locale: loc, today: new Date(2026, 9, 12) });
+      // Slovenian readers keep the Catholic calendar, which the site does not have: the Orthodox name day stays out (showsOrthodoxCalendar).
+      if (loc === "sl") { expect(cards.nameday).toBeNull(); delete (cards as Partial<typeof cards>).nameday; }
       for (const [k, card] of Object.entries(cards)) { expect(card, k).not.toBeNull(); expect(card!.value.length).toBeGreaterThan(0); expect(card!.line).not.toMatch(/undefined|NaN/); expect(JSON.stringify(card!.blocks)).not.toMatch(/undefined|NaN/); }
     });
   }

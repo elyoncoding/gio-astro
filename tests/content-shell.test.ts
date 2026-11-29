@@ -4,6 +4,7 @@ import "@/lib/shell/en";
 import "@/lib/shell/mk";
 import "@/lib/shell/de";
 import "@/lib/shell/sr";
+import "@/lib/shell/sl";
 import { contents as lazy, LOCALES as lazyLocales, MID_KEYS, contentFor } from "@/lib/content-lazy";
 import { contents as real, LOCALES, type Content, type Locale } from "@/content";
 import { enShell, PARTIAL_KEYS } from "@/lib/shell/base";
@@ -11,6 +12,7 @@ import { enMid } from "@/lib/shell/mid";
 import mkMid from "@/lib/shell/mid-mk";
 import deMid from "@/lib/shell/mid-de";
 import srMid from "@/lib/shell/mid-sr";
+import slMid from "@/lib/shell/mid-sl";
 import { quizDefs, QUIZ_IDS } from "@/lib/quiz-defs";
 
 /** Functions compare by source, so a label that is a template function counts as equal text. */
@@ -26,7 +28,7 @@ describe("lazy browser content", () => {
     for (const l of LOCALES) expect(lazy[l].systems.how.link).toBe(real[l].systems.how.link);
   });
   it("gives each language's landing chunk the real text", () => {
-    const mids: Record<Locale, Record<string, unknown>> = { en: enMid, mk: mkMid, de: deMid, sr: srMid };
+    const mids: Record<Locale, Record<string, unknown>> = { en: enMid, mk: mkMid, de: deMid, sr: srMid, sl: slMid };
     for (const l of LOCALES) for (const k of MID_KEYS) expect(plain(mids[l][k]), `${l}.${k}`).toBe(plain(real[l][k as keyof Content]));
   });
   it("stays out of the texts the nav must not load: quiz titles read neither c.psych nor c.types", () => {
@@ -42,9 +44,9 @@ describe("lazy browser content", () => {
     expect(defs.care.note).toBe(real.en.psych.careNote);
   });
   it("gives reading routes the shell, the landing page the mid chunk, and everything else the full content, in any language", () => {
-    for (const p of ["/de/tageshoroskop/widder/", "/mk/dneven-horoskop/oven/2026-10-13/", "/de/numerologie/engelszahlen/1001/", "/en/blog/some-post/", "/de/partnerhoroskop/widder-und-loewe/", "/sr/dnevni-horoskop/ovan/", "/sr/numerologija/andjeoski-brojevi/111/", "/mk/numerologija/angelski-broevi/111/", "/sr/horoskop-2027/lav/", "/sr/kompatibilnost-znakova/ovan-i-lav/", "/sr/mesecev-kalendar/"]) expect(contentFor(p), p).toBe("shell");
-    for (const p of ["/en/", "/de/", "/mk", "/sr/"]) expect(contentFor(p), p).toBe("mid");
-    for (const p of ["/en/quiz/care/", "/de/start/", "/mk/today/", "/en/daily/aries/", "/en/rising-sign-calculator/", "/de/aszendent-berechnen/", "/sr/podznak-kalkulator/", "/sr/start/", "/nothing/here/"]) expect(contentFor(p), p).toBe("full");
+    for (const p of ["/de/tageshoroskop/widder/", "/mk/dneven-horoskop/oven/2026-10-13/", "/de/numerologie/engelszahlen/1001/", "/en/blog/some-post/", "/de/partnerhoroskop/widder-und-loewe/", "/sr/dnevni-horoskop/ovan/", "/sl/dnevni-horoskop/oven/", "/sl/numerologija/angelske-stevilke/111/", "/sl/zodiakalna-znamenja/lev/", "/sr/numerologija/andjeoski-brojevi/111/", "/mk/numerologija/angelski-broevi/111/", "/sr/horoskop-2027/lav/", "/sr/kompatibilnost-znakova/ovan-i-lav/", "/sr/mesecev-kalendar/"]) expect(contentFor(p), p).toBe("shell");
+    for (const p of ["/en/", "/de/", "/mk", "/sr/", "/sl/"]) expect(contentFor(p), p).toBe("mid");
+    for (const p of ["/en/quiz/care/", "/de/start/", "/mk/today/", "/en/daily/aries/", "/en/rising-sign-calculator/", "/de/aszendent-berechnen/", "/sr/podznak-kalkulator/", "/sr/start/", "/sl/ascendent-kalkulator/", "/sl/start/", "/nothing/here/"]) expect(contentFor(p), p).toBe("full");
   });
   it("gives every language its own shell, so no reading page loads the full text", () => {
     const providers = readFileSync("src/lib/shell/index.tsx", "utf8");

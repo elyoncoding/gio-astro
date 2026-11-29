@@ -17,7 +17,7 @@ for (const lang of LOCALES) {
 const FAQ_FAMILY = [/^\/numerology\/angel-numbers\//, /^\/mercury-retrograde\//, /^\/numerology\/personal-year(-2027)?\//];
 
 describe("structured data of every numerology and section page", () => {
-  it("covers all four languages and over a thousand pages", () => { expect(new Set(paths.map((p) => p.lang)).size).toBe(4); expect(paths.length).toBeGreaterThan(1000); });
+  it("covers all five languages and over a thousand pages", () => { expect(new Set(paths.map((p) => p.lang)).size).toBe(5); expect(paths.length).toBeGreaterThan(1000); });
   it("parses as JSON, and every node has a schema.org context and type", () => {
     for (const { lang, m, path } of paths) {
       const ld = JSON.parse(JSON.stringify(numLd(lang, m))) as Node[];

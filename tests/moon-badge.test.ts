@@ -17,7 +17,7 @@ describe("home Moon badge and daily Moon line agree", () => {
     for (const lang of HORO_LOCALES) {
       const c = getContent(lang); const badge = c.sky.hero.tonight("X", "Y", pct); const line = reading(lang, "aries", "2026-11-25").moonLine;
       expect(line, lang).toContain(`${pct}`); expect(badge, lang).toContain(`${pct}`);
-      const noon = { en: /noon/, mk: /напладне/, de: /Mittag/, sr: /u podne/ }[lang]!;
+      const noon = { en: /noon/, mk: /напладне/, de: /Mittag/, sr: /u podne/, sl: /opoldne/ }[lang]!;
       expect(badge, lang).toMatch(noon); expect(line, lang).toMatch(noon);
     }
   });

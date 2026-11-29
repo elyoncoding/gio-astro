@@ -41,7 +41,7 @@ describe("direct answers on angel number and mirror hour pages", () => {
     expect(ANSWERS.de["angel-numbers/666"].answer.startsWith("Was bedeutet 666?")).toBe(true);
   });
   it("every angel number page in every language opens with the answer to what the number means", () => {
-    for (const lang of ["en", "mk", "de", "sr"]) for (const a of ANGEL) {
+    for (const lang of ["en", "mk", "de", "sr", "sl"]) for (const a of ANGEL) {
       const m = numModel(lang, `/numerology/angel-numbers/${a}/`)!; const U = numContent(lang).ui;
       expect(m.blocks[0].title, `${lang} ${a}`).toBe(ANSWERS[lang]?.[`angel-numbers/${a}`]?.question ?? U.faq.angelMean(a));
     }

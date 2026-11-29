@@ -23,19 +23,20 @@ describe("numerology content makes no unnamed research claims", () => {
 
 describe("corrected facts", () => {
   it("1313 gives the real count of lunar months in a solar year, in every language", () => {
-    const said = { en: "about 12.4 lunar months", de: "etwa 12,4 Mondmonate", mk: "околу 12,4 лунарни месеци", sr: "oko 12,4 lunarna meseca" };
+    const said = { en: "about 12.4 lunar months", de: "etwa 12,4 Mondmonate", mk: "околу 12,4 лунарни месеци", sr: "oko 12,4 lunarna meseca", sl: "okoli 12,4 luninega meseca" };
     for (const [l, text] of Object.entries(said)) {
       const src = read(`long/${l}-b5.ts`);
       expect(src, l).toContain(text);
-      expect(src, l).not.toMatch(/thirteen lunar months|dreizehn Mondmonate|тринаесет лунарни месеци|trinaest lunarnih meseci/);
+      expect(src, l).not.toMatch(/thirteen lunar months|dreizehn Mondmonate|тринаесет лунарни месеци|trinaest lunarnih meseci|trinajst luninih mesecev/);
     }
   });
   it("the life path pairs drop the misattribution and the health results", () => {
     for (const f of ["en", "de", "mk"]) expect(read(`pairs/${f}.ts`), f).not.toMatch(/Augustin|Августин|painkillers|Schmerzmitteln|лекови против болка|not spoken for months|seit Monaten nicht gesprochen|со месеци не зборувала/);
   });
   it("birthday portraits read as imagined in every language", () => {
-    const titles = { en: "An imagined portrait", de: "Ein erdachtes Porträt", mk: "Замислен портрет", sr: "Zamišljen portret" };
-    for (const [l, t] of Object.entries(titles)) expect(read(`birthdays/${l}.ts`).split(`"title": "${t}"`).length - 1, l).toBe(31);
+    const titles = { en: "An imagined portrait", de: "Ein erdachtes Porträt", mk: "Замислен портрет", sr: "Zamišljen portret", sl: "Izmišljen portret" };
+    // The Slovenian file writes its keys without quotes.
+    for (const [l, t] of Object.entries(titles)) expect(read(`birthdays/${l}.ts`).split(new RegExp(`"?title"?: "${t}"`)).length - 1, l).toBe(31);
     for (const [l, old] of [["en", "A short portrait"], ["de", "Ein kurzes Porträt"], ["mk", "Краток портрет"]]) expect(read(`birthdays/${l}.ts`), l).not.toContain(old);
   });
 });
