@@ -155,6 +155,11 @@ export function publishedDates(now = new Date(), ahead = Number(process.env.DAIL
   for (let d = ARCHIVE_START; d <= end; d = addDays(d, 1)) out.push(d);
   return out;
 }
+/** Days back the sitemap lists dated pages. Older days stay online and indexable, linked from the archive, but leave the
+ * sitemap: thousands of near-identical old dates kept Google from crawling the evergreen pages (Search Console, 2026-11-29). */
+export const SITEMAP_DAYS_BACK = 30;
+/** Dated pages listed in the sitemap: the last SITEMAP_DAYS_BACK days plus the days ahead. */
+export const sitemapDates = (now = new Date()) => { const from = addDays(todayIso(now), -SITEMAP_DAYS_BACK); return publishedDates(now).filter((d) => d >= from); };
 
 const PERSONAL = new Set(["sun", "mercury", "venus", "mars"]);
 /** The most notable sky events (lunar quarters, stations, sign changes) in the 7 days after `iso`, in date order, with houses for `sign`. */

@@ -7,7 +7,7 @@ import { languageAlternates, isIndexable } from "@/lib/seo";
 import { localizedPath } from "@/lib/i18n-routes";
 import { SIGNS } from "@/engine/zodiac";
 import { BLOG_SLUGS, postFor } from "@/content/blog";
-import { publishedDates, todayIso } from "@/engine/skyday";
+import { sitemapDates, todayIso } from "@/engine/skyday";
 import { numPaths, numIndexable, numLastModified } from "@/lib/numerology";
 import { SECTIONS } from "@/lib/sections";
 import { CONTENT_DATES } from "@/lib/content-dates";
@@ -16,7 +16,7 @@ import { CONTENT_DATES } from "@/lib/content-dates";
 // locale's public URL and hreflang set, so localized slugs (/mk/ceni/, /mk/dneven-horoskop/…) need no special cases.
 // Pages that show data from the device (profile, /you/, people, today, account) are left out on purpose.
 const PUBLIC = ["/", "/start/", "/match/", "/bond/", "/quizzes/", "/deep/", "/play/", "/partners/", ...ALL_QUIZ_IDS.map((q) => `/quiz/${q}/`), "/learn/", "/how-it-works/", "/promise/", "/privacy/", "/terms/", "/credits/", "/daily/", ...SIGNS.map((s) => `/daily/${s}/`), "/blog/", ...BLOG_SLUGS.map((s) => `/blog/${s}/`)].filter(isIndexable);
-const DATES = publishedDates();
+const DATES = sitemapDates(); // the last 30 days plus the days ahead; older dates stay online and indexable, linked from the archive
 const HORO = ["/horoscope/", ...SIGNS.map((s) => `/horoscope/${s}/`), ...SIGNS.flatMap((s) => DATES.map((d) => `/horoscope/${s}/${d}/`))];
 const BUILD = todayIso(); // Skopje's date, like the pages: UTC is still yesterday just after local midnight
 

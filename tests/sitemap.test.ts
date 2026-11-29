@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { DateTime } from "luxon";
 import { LOCALES } from "@/content";
 import { SIGNS } from "@/engine/zodiac";
-import { ARCHIVE_START, SKY_ZONE, publishedDates, todayIso } from "@/engine/skyday";
+import { ARCHIVE_START, SITEMAP_DAYS_BACK, SKY_ZONE, publishedDates, todayIso } from "@/engine/skyday";
 import { localizedPath } from "@/lib/i18n-routes";
 import { SITE_URL } from "@/lib/site-url";
 import sitemap from "@/app/sitemap";
@@ -27,10 +27,18 @@ describe("dated horoscope pages", () => {
   it("never moves the first day forward, which would drop pages Google already knows", () => {
     expect(ARCHIVE_START <= "2026-09-27").toBe(true);
   });
-  it("lists every sign on every published day in every language in the sitemap", () => {
+  const dayUrls = (ds: string[]) => ds.flatMap((d) => SIGNS.flatMap((s) => LOCALES.map((l) => `${SITE_URL}${localizedPath(l, `/horoscope/${s}/${d}/`)}`)));
+  const daysBack = (n: number) => DateTime.now().setZone(SKY_ZONE).minus({ days: n }).toISODate()!;
+  it("lists every sign in every language in the sitemap for the last 30 days and the days ahead", () => {
     const urls = new Set(sitemap().map((e) => e.url));
-    const missing = days(ARCHIVE_START, todayPlus3()).flatMap((d) => SIGNS.flatMap((s) => LOCALES.map((l) => `${SITE_URL}${localizedPath(l, `/horoscope/${s}/${d}/`)}`))).filter((u) => !urls.has(u));
-    expect(missing).toEqual([]);
+    expect(dayUrls(days(daysBack(SITEMAP_DAYS_BACK), todayPlus3())).filter((u) => !urls.has(u))).toEqual([]);
+  });
+  it("leaves older days out of the sitemap, while they stay published", () => {
+    const urls = new Set(sitemap().map((e) => e.url));
+    const old = days(ARCHIVE_START, daysBack(SITEMAP_DAYS_BACK + 1));
+    expect(dayUrls(old).filter((u) => urls.has(u))).toEqual([]);
+    const published = new Set(publishedDates());
+    expect(old.filter((d) => !published.has(d))).toEqual([]);
   });
 });
 
