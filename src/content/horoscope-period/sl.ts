@@ -446,7 +446,7 @@ export const sl: PeriodBank = {
     month: {
       title: "Mesečni horoskop za vseh 12 znamenj",
       h1: (l) => `Mesečni horoskop: ${l}`,
-      description: "Mesečni horoskop za vseh 12 znamenj: pravi mlaji, ščipi, menjave znamenj in retrogradnosti, preslikani na tvoje hiše, z ljubeznijo, delom in najboljšimi dnevi.",
+      description: "Mesečni horoskop za vseh 12 znamenj: mlaji, ščipi, menjave znamenj in retrogradnosti, preslikani na tvoje hiše, z ljubeznijo, delom in najboljšimi dnevi.",
       lead: (l) => `Kakšen je ${l} za tvoje znamenje, korak za korakom.`,
       intro: [
         "Vsako znamenje spodaj ima polno branje za mesec, zgrajeno na tem, kar nebo res naredi: vsak mlaj, ščip in kvart, vsak planet, ki menja znamenje ali postane retrograden, in natančni aspekti. Vsak dogodek je preslikan na tvoje hiše, štete od tvojega znamenja, zato Oven in Rak o istem ščipu ne bereta enakega.",

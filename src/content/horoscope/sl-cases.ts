@@ -37,6 +37,7 @@ export const sz = (next: string) => (/^[ptkfhcčsš]/i.test(next) ? "s" : "z");
 const BODIES: Record<string, [string, string, string, string, string]> = {
   Sonce: ["Sonca", "Soncu", "Sonce", "Soncu", "Soncem"], Merkur: ["Merkurja", "Merkurju", "Merkur", "Merkurju", "Merkurjem"], Venera: ["Venere", "Veneri", "Venero", "Veneri", "Venero"],
   Mars: ["Marsa", "Marsu", "Mars", "Marsu", "Marsom"], Jupiter: ["Jupitra", "Jupitru", "Jupiter", "Jupitru", "Jupitrom"], Saturn: ["Saturna", "Saturnu", "Saturn", "Saturnu", "Saturnom"],
+  Luna: ["Lune", "Luni", "Luno", "Luni", "Luno"], "Sredina neba": ["Sredine neba", "Sredini neba", "Sredino neba", "Sredini neba", "Sredino neba"],
   Uran: ["Urana", "Uranu", "Uran", "Uranu", "Uranom"], Neptun: ["Neptuna", "Neptunu", "Neptun", "Neptunu", "Neptunom"], Pluton: ["Plutona", "Plutonu", "Pluton", "Plutonu", "Plutonom"],
 };
 const bodyForm = (b: string, i: number) => BODIES[b]?.[i] ?? b;

@@ -30,4 +30,11 @@ export const LIFE_PATH_CALC: Record<string, LifePathCalcCopy> = {
     head: ["Broj", "Tip", "Osnovne teme"],
     caption: "11, 22 i 33 su master brojevi i ne svode se dalje. Pročitaj stranu tog broja, a i njegovog osnovnog broja: 2, 4 ili 6.",
   },
+  sl: {
+    label: "Kratek odgovor",
+    answer: "Število življenjske poti dobiš iz datuma rojstva: mesec, dan in leto posebej seštej do ene števke, seštej te tri rezultate in vsoto znova skrči. Če se med potjo pokaže 11, 22 ali 33, število ostane, kot je. Primer, 23. julija 1985: 7 + 5 + 5 = 17, nato 1 + 7 = 8. Ali pa uporabi kalkulator spodaj.",
+    tableTitle: "Vsa števila življenjske poti na kratko",
+    head: ["Število", "Tip", "Glavne teme"],
+    caption: "11, 22 in 33 so mojstrska števila in se ne krčijo naprej. Preberi stran tega števila in tudi njegovega osnovnega števila: 2, 4 ali 6.",
+  },
 };

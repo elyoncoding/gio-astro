@@ -27,7 +27,7 @@ export const aquarius: YearlyPage = {
       title: "Poletni niz mrkov, od 18. julija do 17. avgusta",
       paras: [
         "To je središče tvojega leta. Lunin mrk 18. julija pade v tvojo 12. hišo počitka in zasebnega življenja, ko je Luna v Evropi pod obzorjem, in morda mine le kot nemiren teden. Jupiter se 26. julija preseli v tvojo 8. hišo, del življenja, kjer se srečata denar in skrivnosti dveh ljudi, Venera pa 27. julija doseže tvoje najbližje.",
-        "Nato pride popolni Sončev mrk 2. avgusta v isti hiši, z vrhuncem ob 12.06 po srednjeevropskem poletnem času, kot v Ljubljani. Na vrhuncu Luna prekrije 66 % Sonca iz Skopja, 55 % iz Züricha, 50 % iz Münchna, 47 % z Dunaja, 42 % iz Londona in 34 % iz Berlina, iz Ljubljane, ki leži južneje od Dunaja, pa več kot z Dunaja, zato je vredno stopiti ven s pravimi očali za mrk. Zate pade med tvoje najbližje. Vez lahko spremeni obliko, dogovor se lahko konča ali začne, ali pa preprosto opaziš, da odgovarjaš za dva.",
+        "Nato pride popolni Sončev mrk 2. avgusta v isti hiši, z vrhuncem ob 12.06 po srednjeevropskem poletnem času, kot v Ljubljani. Na vrhuncu Luna iz Ljubljane prekrije 56 % Sonca, iz Skopja 66 %, iz Züricha 55 %, iz Münchna 50 %, z Dunaja 47 %, iz Londona 42 % in iz Berlina 34 %, zato je vredno stopiti ven s pravimi očali za mrk. Zate pade med tvoje najbližje. Vez lahko spremeni obliko, dogovor se lahko konča ali začne, ali pa preprosto opaziš, da odgovarjaš za dva.",
         "Lunin mrk 17. avgusta niz zaključi v tvojem znamenju, spet pod obzorjem v Evropi. To je dober dan, da se vprašaš, kaj zdaj hočeš zase, glede na to, kar se je spremenilo med vama.",
       ],
     },

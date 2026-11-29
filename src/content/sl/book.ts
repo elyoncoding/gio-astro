@@ -126,5 +126,5 @@ export const book: typeof En = {
   ritualsMoon: (phase: string) => `Ta lunina mena: ${phase}`,
   ritualsCollected: "Tvoj osebni seznam vaj",
   ritualsJournal: "Dvanajst vprašanj za leto",
-  closing: "Branje ti ne more povedati, kdo si. Lahko pa ti da boljše besede za to, kar že si, in nekaj novih vrat, ki jih lahko odpreš. Vrni se, ko odpreš več branj; knjiga raste s tabo.",
+  closing: "Branje ti ne more povedati, kdo si. Lahko pa ti da boljše besede za to, kar že si, in nekaj novih vrat, ki jih lahko odpreš. Vrni se, ko odpreš več branj; knjiga raste s tabo. Ko jo bereš znova, si zapiši, kateri stavki so te presenetili in kateri so te zmotili. Prav tisti, ob katerih se ustaviš, navadno povedo največ. Nobeno poglavje ni sodba, vsako je le predlog, kam pogledati. Čez nekaj mesecev primerjaj zapiske in poglej, kaj se je v tebi medtem premaknilo.",
 };

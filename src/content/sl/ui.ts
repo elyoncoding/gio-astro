@@ -376,13 +376,13 @@ export const tests: typeof En.tests = {
   meta: {
     "big-five": { title: "Test Velikih pet: brezplačen osebnostni test", description: "Reši brezplačen test Velikih pet: 20 trditev in približno tri minute do tvoje odprtosti, vestnosti, ekstravertnosti, sprejemljivosti in občutljivosti." },
     attachment: { title: "Test stila navezanosti, brezplačno", description: "V dveh minutah spoznaj svoj stil navezanosti: kako v ljubezni ravnaš z bližino in prostorom, kaj potrebuješ od bližnje osebe in kaj lahko poskusiš." },
-    nine: { title: "Test devetih motivacij: kaj te žene naprej", description: "Odkrij svoje glavno gonilo, krilo in smer, v katero se pomikaš, ko rasteš in ko si pod stresom. Brezplačen test za približno dve minuti, brez datuma rojstva." },
+    nine: { title: "Test devetih motivacij: kaj te žene naprej", description: "Odkrij svoje glavno gonilo, krilo in smer, v katero se pomikaš, ko rasteš in pod stresom. Brezplačen test za približno dve minuti, brez datuma rojstva." },
     care: { title: "Test stilov skrbi: kako daješ in prejemaš", description: "Katera pozornost pride do tebe in katero daješ ti? Odgovori na nekaj hitrih prizorov in spoznaj svoja dva glavna stila skrbi ter kaj lahko poskusiš." },
     shadow: { title: "Test sence in luči: slabosti in darovi", description: "Zaseben pogled na tvojo najmočnejšo vrlino in senco, s katero se splača spoprijateljiti. Kratek, iskren in brezplačen test z eno vajo za ta teden." },
     dosha: { title: "Ajurvedski test telesnega tipa: tvoja doša", description: "V približno dveh minutah odkrij svoj ajurvedski telesni tip: vata, pita, kapha ali mešanica, in kaj ti pomaga ostati v ravnovesju. Tradicionalni sistem." },
     explorer: { title: "Test: avtopilot ali raziskovalec", description: "Živiš po navadi ali jo nenehno postavljaš pod vprašaj? Ta kratek test pokaže, kje je tvoj um med avtopilotom in raziskovalcem in kako stojiš med ljudmi." },
     "four-letter": { title: "Osebnostni test s štirimi črkami, brezplačno", description: "28 hitrih izbir ti da tip s štirimi črkami in oceno jasnosti za vsako črko, tako da vidiš, katere črke so jasne in katere so čisto na meji." },
-    "big-five-long": { title: "Dolgi test Velikih pet: 50 vprašanj, brezplačno", description: "Celoten test Velikih pet s 50 trditvami, natančnejši in stabilnejši od kratke različice. Približno šest minut, brezplačno, z rezultatom za vseh pet lastnosti." },
+    "big-five-long": { title: "Dolgi test Velikih pet: 50 vprašanj, brezplačno", description: "Celoten test Velikih pet s 50 trditvami, natančnejši od kratke različice. Približno šest minut, brezplačno, z rezultatom za vseh pet lastnosti." },
   },
 };
 
