@@ -8,7 +8,7 @@ import { parsePath } from "./i18n-routes";
 import { sb } from "./supabase";
 import { getAccount } from "./sync";
 
-export type EventKind = "visit" | "quiz_done" | "compat_report" | "share_card" | "bond_check";
+export type EventKind = "visit" | "quiz_done" | "compat_report" | "share_card" | "bond_check" | "lead_view" | "lead_submit";
 const SID = "horoscop:sid";
 const sid = () => {
   try {
