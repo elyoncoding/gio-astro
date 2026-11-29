@@ -7,6 +7,7 @@ import { thisSolarReturn, todayBiorhythm } from "@/engine/systems";
 import { formatDegree, Sign } from "@/engine/zodiac";
 import { RUNE_GLYPH } from "@/engine/systems/calendars";
 import { TRIGRAM_GLYPH } from "@/engine/systems/iching";
+import { showsOrthodoxCalendar } from "@/engine/systems/culture";
 import type { Block } from "./types";
 import type { SysEvidence } from "@/content/en/systems/meta";
 
@@ -66,15 +67,16 @@ export function buildSystemCards(p: Profile, sys: Systems, c: Content, ctx: SysC
   const biorhythm: SysCard = { key: "biorhythm", glyph: "∿", name: M.biorhythm.name, value: cyc.map((k) => `${B[k].name[0]} ${b[k] > 0 ? "+" : ""}${b[k]}`).join(" "), line: bioText(cyc.reduce((x, y) => (Math.abs(b[y]) > Math.abs(b[x]) ? y : x))), evidence: M.biorhythm.evidence, provenance: prov(U.fromBirthDate),
     bio: { physical: b.physical, emotional: b.emotional, intellectual: b.intellectual, critical: b.critical }, blocks: cyc.map((k) => ({ t: "p" as const, text: `${B[k].name}: ${bioText(k)}` })) };
 
+  const orthodox = showsOrthodoxCalendar(ctx.locale);
   const nd = sys.nameDay;
   const ndDate = nd ? new Date(nd.year, nd.date.m - 1, nd.date.d).toLocaleDateString(intlLocale(ctx.locale), { day: "numeric", month: "long" }) : "";
-  const nameday: SysCard = nd
+  const nameday: SysCard | null = !orthodox ? null : nd
     ? { key: "nameday", glyph: "🕯", name: M.nameday.name, value: ndDate, line: `${T.feasts[nd.feast].name} · ${U.nameDayIn(nd.daysUntil)}`, evidence: M.nameday.evidence, provenance: prov(U.fromName(ctx.firstName ?? p.input.name ?? "")),
         blocks: [{ t: "lead", text: U.nameDayOn(ndDate) }, { t: "p", text: `${T.feasts[nd.feast].name}. ${T.feasts[nd.feast].custom}` }, { t: "callout", tone: "agree", text: U.nameDayIn(nd.daysUntil) }] }
     : { key: "nameday", glyph: "🕯", name: M.nameday.name, value: "?", line: U.nameDayNone, evidence: M.nameday.evidence, provenance: prov(U.fromName(ctx.firstName ?? "")), blocks: [{ t: "p", text: U.nameDayNone }] };
 
   const sm = T.slavicMonths[sys.slavic];
-  const feast = sys.birthFeast ? T.feasts[sys.birthFeast.feast] : null;
+  const feast = sys.birthFeast && orthodox ? T.feasts[sys.birthFeast.feast] : null;
   const slavic: SysCard = { key: "slavic", glyph: "🌾", name: M.slavic.name, value: sm.name, line: U.meaning(sm.meaning), evidence: M.slavic.evidence, provenance: prov(U.fromBirthDate),
     blocks: [{ t: "lead", text: `${sm.name}: ${sm.meaning}` }, { t: "p", text: sm.text }, ...(feast && sys.birthFeast ? [{ t: "callout" as const, tone: "agree" as const, title: U.folkFeast(feast.name, sys.birthFeast.offset), text: feast.custom }] : [])] };
 
