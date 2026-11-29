@@ -148,7 +148,7 @@ Nothing below has been done for you: no accounts were created and nothing was pa
 15. Google Cloud service account with Play Console access (release to testing tracks); download its JSON key.
 
 **Codemagic**
-16. Personal Codemagic account; connect the GitHub repo `Gio-998/gio-astro`.
+16. Personal Codemagic account; connect the GitHub repo `elyoncoding/gio-astro`.
 17. Integrations → Developer Portal → add the App Store Connect API key under the name **`Horoscop ASC`**.
 18. Code signing identities → iOS: generate/fetch the App Store distribution certificate and the App Store profile for `si.horoscop.app`
     (and `si.horoscop.app.HoroscopWidget` when the widget is on).

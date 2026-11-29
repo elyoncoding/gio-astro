@@ -1,0 +1,44 @@
+# Builds the Android app as a debug APK that installs on any phone (allow "unknown sources"), with no store
+# account and no signing keys. Download it from the run's Artifacts. Store releases go through codemagic.yaml.
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, feat/mobile-app-capacitor]
+    paths: ["src/**", "android/**", "public/**", "capacitor.config.ts", "scripts/build-app.mjs", "package-lock.json", ".github/workflows/android-apk.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+      - name: App bundle (out-app/)
+        run: npm run build:app
+      - name: Android project
+        run: npx cap sync android
+      - name: Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: horoscop-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+          retention-days: 30
