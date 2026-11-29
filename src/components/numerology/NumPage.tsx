@@ -84,9 +84,8 @@ export function NumPage({ lang, slug }: { lang: string; slug?: string[] }) {
   return <NumView lang={lang} m={m} />;
 }
 
-/** `sec` replaces the section headings (faq, related, explore) for a partial locale that has no numerology content of its own. */
-export function NumView({ lang, m, sec }: { lang: string; m: NumModel; sec?: { faq: string; related: string; explore: string } }) {
-  const C = numContent(lang); const U = C.ui; const c = getContent(lang); const S = sec ?? U.sec;
+export function NumView({ lang, m }: { lang: string; m: NumModel }) {
+  const C = numContent(lang); const U = C.ui; const c = getContent(lang); const S = U.sec;
   const url = abs(localizedPath(lang, m.path));
   const { personalYear: py, ...rest } = U.calc; const L: CalcLabels = { ...rest, personalYearTpl: py(0).replace("0", "{y}") };
   const names = Object.fromEntries(Object.entries(C.chars).map(([k, v]) => [k, v.name]));

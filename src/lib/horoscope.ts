@@ -1,5 +1,6 @@
 /** Assembles the public daily horoscope text for a sign + date + locale from live sky data and the hand-written banks. */
 import { inline } from "@/content/sr/inline";
+import { inline as slInline } from "@/content/sl/inline";
 import { getContent } from "@/content";
 import { en } from "@/content/horoscope/en";
 import { mk } from "@/content/horoscope/mk";
@@ -19,12 +20,10 @@ import { SIGNS, type Sign, type Element } from "@/engine/zodiac";
 import { formatDate } from "./dates";
 import { SITE_URL } from "./site-url";
 import { routeAlternates } from "./i18n-routes";
-import { isPartialLocale, type PartialLocale } from "./partial-scope";
 
-export const HORO_LOCALES = ["en", "mk", "de", "sr"] as const;
-/** The four full locales, plus partial test locales (src/lib/partial-scope.ts) that have a bank but only a few routes. */
-export type HoroLocale = (typeof HORO_LOCALES)[number] | PartialLocale;
-export const horoLocale = (lang: string): HoroLocale => ((HORO_LOCALES as readonly string[]).includes(lang) || isPartialLocale(lang) ? lang : "en") as HoroLocale;
+export const HORO_LOCALES = ["en", "mk", "de", "sr", "sl"] as const;
+export type HoroLocale = (typeof HORO_LOCALES)[number];
+export const horoLocale = (lang: string): HoroLocale => ((HORO_LOCALES as readonly string[]).includes(lang) ? lang : "en") as HoroLocale;
 export const BANKS: Record<HoroLocale, HoroBank> = { en, mk, de, sr, sl };
 export const VARIETY: Record<HoroLocale, HoroVariety> = { en: enVariety, mk: mkVariety, de: deVariety, sr: srVariety, sl: slVariety };
 export const bankFor = (lang: string): HoroBank => BANKS[(lang as HoroLocale)] ?? en;
@@ -44,7 +43,7 @@ export const ogPath = (lang: string, sign: Sign, iso: string, fmt: "wide" | "sto
 /** Days that get their own generated share image (today + tomorrow); every other date uses the lean per-sign JPEG. */
 export const ogUniqueDays = (now = new Date()) => { const t = todayIso(now); return new Set([t, addDays(t, 1)]); };
 /** Share image for a sign + date: unique PNG for today/tomorrow, else /og/sign/<lang>-<sign>.jpg (~50 KB). */
-export const ogImage = (lang: string, sign: Sign, iso: string) => (ogUniqueDays().has(iso) && !isPartialLocale(lang) ? ogPath(lang, sign, iso, "wide") : `/og/sign/${horoLocale(lang)}-${sign}.jpg`);
+export const ogImage = (lang: string, sign: Sign, iso: string) => (ogUniqueDays().has(iso) ? ogPath(lang, sign, iso, "wide") : `/og/sign/${horoLocale(lang)}-${sign}.jpg`);
 export const absolute = (p: string) => `${SITE_URL}${p}`;
 
 export interface Reading {
@@ -149,10 +148,10 @@ export function reading(lang: string, sign: Sign, iso: string): Reading {
     lang: L, sign, iso, sky, signName, dateLabel, weekday,
     title: B.ui.title(signName, dateLabel), description: B.ui.description(signName, dateLabel, headline),
     headline, love, work, well, sky_: lines.slice(0, 5), moonLine,
-    lucky: { color: B.colors[el][sky.lucky.color], hex: COLOR_HEX[el][sky.lucky.color], number: sky.lucky.number, window: `${pad(sky.lucky.window[0])} ${({ mk: "до", de: "bis", sr: inline.rangeTo, sl: "do" } as Record<string, string>)[L] ?? "to"} ${pad(sky.lucky.window[1])}` },
+    lucky: { color: B.colors[el][sky.lucky.color], hex: COLOR_HEX[el][sky.lucky.color], number: sky.lucky.number, window: `${pad(sky.lucky.window[0])} ${({ mk: "до", de: "bis", sr: inline.rangeTo, sl: slInline.rangeTo } as Record<string, string>)[L] ?? "to"} ${pad(sky.lucky.window[1])}` },
     prev: addDays(iso, -1), next: addDays(iso, 1),
     overview, single, couple, money, body: [moonChanged ? M.body[sky.moon.sign] : "", pick(V.bodyTip, "body"), well[1] === pick(V.tip, "tip") ? "" : pick(V.tip, "tip")].filter(Boolean).join(" "), friends: [lead("friends"), M.friends[mh - 1][alt], V.dayPeople[dow], showPhase ? M.family[sky.moon.phase] : ""].filter(Boolean).join(" "), why,
-    best: `${pad(sky.lucky.window[0])} ${({ mk: "до", de: "bis", sr: inline.rangeTo, sl: "do" } as Record<string, string>)[L] ?? "to"} ${pad(sky.lucky.window[1])}: ${pick(V.best[sky.lucky.window[0] < 12 ? 0 : sky.lucky.window[0] < 17 ? 1 : 2], "best")} ${V.dayTip[dow]}`,
+    best: `${pad(sky.lucky.window[0])} ${({ mk: "до", de: "bis", sr: inline.rangeTo, sl: slInline.rangeTo } as Record<string, string>)[L] ?? "to"} ${pad(sky.lucky.window[1])}: ${pick(V.best[sky.lucky.window[0] < 12 ? 0 : sky.lucky.window[0] < 17 ? 1 : 2], "best")} ${V.dayTip[dow]}`,
     avoid, prompt: M.prompt[mh - 1][alt], week, planets,
   };
 }

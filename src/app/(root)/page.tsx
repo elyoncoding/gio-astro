@@ -9,7 +9,7 @@ export default function RootPage() {
       <script dangerouslySetInnerHTML={{ __html: `try{var l=localStorage.getItem("mirrorstar:lang");if(${JSON.stringify(LOCALES)}.indexOf(l)>=0){location.replace("/"+l+"/")}}catch(e){}` }} />
       <meta httpEquiv="refresh" content={`0;url=/${DEFAULT_LOCALE}/`} />
       {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain links on the no-JS redirect page */}
-      <a href={`/${DEFAULT_LOCALE}/`}>Continue →</a> · <a href="/mk/">Продолжи на македонски →</a> · <a href="/sr/">Nastavi na srpskom →</a>
+      <a href={`/${DEFAULT_LOCALE}/`}>Continue →</a> · <a href="/mk/">Продолжи на македонски →</a> · <a href="/sr/">Nastavi na srpskom →</a> · <a href="/sl/">Nadaljuj v slovenščini →</a>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/page-meta";
 import { PageHero } from "@/components/ui";
 import { SectionLinks } from "@/components/nav/SectionLinks";
+import { LearnSl } from "@/content/sl/legal";
 export const generateMetadata = pageMeta("learn");
 function PageEn() {
   return (
@@ -125,5 +126,5 @@ function PageSr() {
 }
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return <>{lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : <PageEn />}<SectionLinks lang={lang} className="mt-12" /></>;
+  return <>{lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : lang === "sl" ? <LearnSl /> : <PageEn />}<SectionLinks lang={lang} className="mt-12" /></>;
 }

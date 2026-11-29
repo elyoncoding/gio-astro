@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { pageMeta } from "@/lib/page-meta";
 import { PageHero } from "@/components/ui";
+import { TermsSl } from "@/content/sl/legal";
 export const generateMetadata = pageMeta("terms");
 function PageEn() {
   return (
@@ -101,5 +102,5 @@ function PageSr() {
 }
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : <PageEn />;
+  return lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : lang === "sl" ? <TermsSl /> : <PageEn />;
 }

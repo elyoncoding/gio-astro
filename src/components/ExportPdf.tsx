@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LOCALES } from "@/content";
 import { useContent } from "@/lib/content-context";
+import { exportPdf as slExport } from "@/content/sl/inline-shared";
 
 /** Personal result and report pages only. Articles, quizzes, daily pages, forms and settings get no export button. */
 const PRINTABLE = /^\/[a-z]{2}\/(match|book|me|bond|person|chart)\/?$/;
@@ -11,6 +12,7 @@ const T: Record<string, { btn: string; pick: string; name: string }> = {
   mk: { btn: "Извези PDF", pick: "Јазик на PDF", name: "Македонски" },
   de: { btn: "PDF exportieren", pick: "Sprache der PDF", name: "Deutsch" },
   sr: { btn: "Izvezi PDF", pick: "Jezik PDF-a", name: "Srpski" },
+  sl: slExport,
 };
 const t = (l: string) => T[l] ?? T.en;
 

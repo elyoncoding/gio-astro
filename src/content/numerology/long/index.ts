@@ -47,7 +47,19 @@ import { srB5b } from "./sr-b5b";
 import { srB6 } from "./sr-b6";
 import { srB6b } from "./sr-b6b";
 import { srB7 } from "./sr-b7";
-const ALL: Record<string, AngelLong> = { en: { ...enB1, ...enB2, ...enB2b, ...enB3, ...enB3b, ...enB4, ...enB4b, ...enB5, ...enB5b, ...enB6, ...enB6b, ...enB7 }, mk: { ...mkB1, ...mkB2, ...mkB2b, ...mkB3, ...mkB3b, ...mkB4, ...mkB4b, ...mkB5, ...mkB5b, ...mkB6, ...mkB6b, ...mkB7 }, de: { ...deB1, ...deB2, ...deB2b, ...deB3, ...deB3b, ...deB4, ...deB4b, ...deB5, ...deB5b, ...deB6, ...deB6b, ...deB7 }, sr: { ...srB1, ...srB2, ...srB2b, ...srB3, ...srB3b, ...srB4, ...srB4b, ...srB5, ...srB5b, ...srB6, ...srB6b, ...srB7 } };
+import { slB1 } from "./sl-b1";
+import { slB2 } from "./sl-b2";
+import { slB2b } from "./sl-b2b";
+import { slB3 } from "./sl-b3";
+import { slB3b } from "./sl-b3b";
+import { slB4 } from "./sl-b4";
+import { slB4b } from "./sl-b4b";
+import { slB5 } from "./sl-b5";
+import { slB5b } from "./sl-b5b";
+import { slB6 } from "./sl-b6";
+import { slB6b } from "./sl-b6b";
+import { slB7 } from "./sl-b7";
+const ALL: Record<string, AngelLong> = { en: { ...enB1, ...enB2, ...enB2b, ...enB3, ...enB3b, ...enB4, ...enB4b, ...enB5, ...enB5b, ...enB6, ...enB6b, ...enB7 }, mk: { ...mkB1, ...mkB2, ...mkB2b, ...mkB3, ...mkB3b, ...mkB4, ...mkB4b, ...mkB5, ...mkB5b, ...mkB6, ...mkB6b, ...mkB7 }, de: { ...deB1, ...deB2, ...deB2b, ...deB3, ...deB3b, ...deB4, ...deB4b, ...deB5, ...deB5b, ...deB6, ...deB6b, ...deB7 }, sr: { ...srB1, ...srB2, ...srB2b, ...srB3, ...srB3b, ...srB4, ...srB4b, ...srB5, ...srB5b, ...srB6, ...srB6b, ...srB7 }, sl: { ...slB1, ...slB2, ...slB2b, ...slB3, ...slB3b, ...slB4, ...slB4b, ...slB5, ...slB5b, ...slB6, ...slB6b, ...slB7 } };
 /** Long story sections for an angel number page, if that batch is written. */
 export function angelLong(lang: string, n: string) { return ALL[lang]?.[n] ?? []; }
 import { pagesEn } from "./pages-en";
@@ -56,6 +68,8 @@ import { pagesDe } from "./pages-de";
 import { pagesSr } from "./pages-sr";
 import { pagesCalc } from "./pages-calc";
 import { pagesCalcSr } from "./pages-calc-sr";
-const PAGES: Record<string, AngelLong> = { en: { ...pagesEn, ...pagesCalc.en }, mk: { ...pagesMk, ...pagesCalc.mk }, de: { ...pagesDe, ...pagesCalc.de }, sr: { ...pagesSr, ...pagesCalcSr } };
+import { pagesSl } from "./pages-sl";
+import { pagesCalcSl } from "./pages-calc-sl";
+const PAGES: Record<string, AngelLong> = { en: { ...pagesEn, ...pagesCalc.en }, mk: { ...pagesMk, ...pagesCalc.mk }, de: { ...pagesDe, ...pagesCalc.de }, sr: { ...pagesSr, ...pagesCalcSr }, sl: { ...pagesSl, ...pagesCalcSl } };
 /** Long guide sections for an explainer or number page, keyed by its path after the numerology root ("hub" for the root). */
 export function pageLong(lang: string, key: string) { return PAGES[lang]?.[key] ?? []; }

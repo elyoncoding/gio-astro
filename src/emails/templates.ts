@@ -4,8 +4,9 @@
  * sign-in template so the same HTML can be pasted into Supabase > Auth > Email Templates.
  */
 import { inline } from "@/content/sr/inline";
+import { emails as slEmails, emailCodeSubject as slCodeSubject } from "@/content/sl/inline-shared";
 import { localizedPath } from "@/lib/i18n-routes";
-export type EmailLang = "en" | "mk" | "de" | "sr";
+export type EmailLang = "en" | "mk" | "de" | "sr" | "sl";
 export type EmailId = "code" | "welcome" | "daily" | "weekly" | "report" | "bond";
 export const EMAIL_IDS: EmailId[] = ["code", "welcome", "daily", "weekly", "report", "bond"];
 const SITE = "https://horoscop.si";
@@ -51,6 +52,7 @@ const T = {
     report: { pre: "Vaša Priča o vezi sa Markom je spremna za čitanje", title: "Vaša Priča o vezi je spremna", lead: "Pročitali smo tebe i Marka kroz 14 sočiva: zvezde, brojeve, elemente i psihologiju koja ima temelja.", score: "Ukupna harmonija", bondType: "Tip veze", bondTypeText: "Graditelji: stabilni, odani, sporo kreću i teško se pokolebaju", strength: "Vaše najjače sočivo", strengthText: "Stilovi brige: dajete jedno drugom baš ono što drugom treba", btn: "Pročitaj našu Priču o vezi" },
     bond: { pre: "Tri minuta, deset pitanja, jedna iskrena provera", title: "Vreme je za vašu Proveru veze", lead: "Prošlo je mesec dana od vaše poslednje Provere veze sa Markom. Po osam kratkih pitanja, na jednom telefonu, oko tri minuta.", why: "Parovi koji se redovno proveravaju uhvate male stvari pre nego što porastu. Prošli put vam je najjača oblast bilo poverenje, a na odmor treba da pripazite.", btn: "Počni Proveru veze", later: "Ne sada? Podsetićemo te za nedelju dana." },
   },
+  sl: slEmails,
 } as const;
 
 const C = { night: "#120f2e", card: "#1c1645", ink: "#2b2448", gold: "#f6cf7a", rose: "#f6b5cf", mist: "#ece6ff", dim: "#b9aee0", paper: "#fbf6ee" };
@@ -86,7 +88,7 @@ export function renderEmail(id: EmailId, lang: EmailLang): { subject: string; ht
     case "code": {
       const X = L.code;
       const code = `<div style="margin:22px 0;text-align:center"><span style="display:inline-block;padding:16px 22px;border-radius:18px;background:${C.paper};font:700 34px/1 'Courier New',monospace;letter-spacing:.32em;color:${C.ink}">{{ .Token }}</span></div>`;
-      return { subject: lang === "mk" ? "Твојот код за Хороскоп: {{ .Token }}" : lang === "de" ? "Dein Code für Horoscop: {{ .Token }}" : lang === "sr" ? inline.codeSubject : "Your Horoscop code: {{ .Token }}", html: layout(lang, X.pre, `${h1(X.title)}${p(X.lead)}${code}${p(X.or, `font-size:13px;color:${C.dim}`)}${btn("{{ .ConfirmationURL }}", X.btn)}${p(X.ignore, `margin-top:18px;font-size:13px;color:${C.dim}`)}`) };
+      return { subject: lang === "mk" ? "Твојот код за Хороскоп: {{ .Token }}" : lang === "de" ? "Dein Code für Horoscop: {{ .Token }}" : lang === "sr" ? inline.codeSubject : lang === "sl" ? slCodeSubject : "Your Horoscop code: {{ .Token }}", html: layout(lang, X.pre, `${h1(X.title)}${p(X.lead)}${code}${p(X.or, `font-size:13px;color:${C.dim}`)}${btn("{{ .ConfirmationURL }}", X.btn)}${p(X.ignore, `margin-top:18px;font-size:13px;color:${C.dim}`)}`) };
     }
     case "welcome": {
       const X = L.welcome;

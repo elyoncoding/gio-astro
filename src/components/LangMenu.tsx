@@ -2,12 +2,11 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { localePath } from "@/lib/horo-slugs";
-import { PARTIAL_LOCALES } from "@/lib/partial-scope";
 import { ROUTE_LOCALES } from "@/lib/i18n-routes";
 import { Flag } from "./art/Flag";
 
-/** Every language the menu offers: the four full ones, then the partial test locales. Used when a page's content has no name for one of them. */
-const SWITCH_LOCALES: readonly string[] = [...ROUTE_LOCALES, ...PARTIAL_LOCALES];
+/** Every language the menu offers. FALLBACK_NAMES is used when a page's content has no name for one of them. */
+const SWITCH_LOCALES: readonly string[] = ROUTE_LOCALES;
 const FALLBACK_NAMES: Record<string, string> = { en: "English", mk: "Македонски", de: "Deutsch", sr: "Srpski", sl: "Slovenščina" };
 
 /** Language menu: flag + short code; picking a language stores it (cookie for the edge redirect on "/", localStorage for the root page). */
@@ -37,8 +36,7 @@ export function LangMenu({ locale, names, label, className = "" }: { locale: str
             return (
               <li key={l}>
                 <a href={href} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}
-                  onClick={(e) => { e.preventDefault(); // A test locale is not remembered: the edge redirect on "/" and the root page only know the four full languages.
-                    if (!(PARTIAL_LOCALES as readonly string[]).includes(l)) { try { localStorage.setItem("mirrorstar:lang", l); document.cookie = `lang=${l}; path=/; max-age=31536000; SameSite=Lax`; } catch {} } window.location.href = href + window.location.search + window.location.hash; }}
+                  onClick={(e) => { e.preventDefault(); try { localStorage.setItem("mirrorstar:lang", l); document.cookie = `lang=${l}; path=/; max-age=31536000; SameSite=Lax`; } catch {} window.location.href = href + window.location.search + window.location.hash; }}
                   className={`flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl px-2.5 text-sm transition ${l === locale ? "bg-gold/15 text-gold" : "text-mist hover:bg-white/10"}`}>
                   <Flag code={l} className="h-3.5 w-[21px]" /><span>{names[l] ?? FALLBACK_NAMES[l] ?? l}</span>{l === locale && <span className="ml-auto" aria-hidden>✓</span>}
                 </a>

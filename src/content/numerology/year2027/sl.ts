@@ -12,7 +12,7 @@ export const year2027HubSl: { title: string; crumb: string; sub: string; intro: 
 };
 
 type Faq = [string, string][];
-/** Slovenian questions for YEAR2027_FAQ in ./index.ts (the Serbian set lives there; this one waits to be wired). */
+/** Slovenian questions for YEAR2027_FAQ in ./index.ts (the other languages are written there). */
 export const year2027FaqSl: { hub: Faq; you: (n: number) => string; love: (n: number) => string; work: (n: number) => string } = {
   hub: [
     ["Kako izračunam število osebnega leta za 2027?", "Mesec in dan rojstva posebej seštej do enomestnega števila, prištej 2 in vsoto še enkrat seštej. Za 14. marec je to 3 + 5 + 2 = 10, torej 1. Kalkulator na tej strani račun opravi v sekundi."],

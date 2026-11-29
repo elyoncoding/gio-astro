@@ -2,6 +2,7 @@ import { pageMeta } from "@/lib/page-meta";
 import { PageHero } from "@/components/ui";
 import { PrivacyControls } from "@/components/PrivacyControls";
 import { PRIVACY_VERSION } from "@/lib/lead";
+import { PrivacySl } from "@/content/sl/legal";
 export const generateMetadata = pageMeta("privacy");
 const Mail = () => <a href="mailto:contact@horoscop.si">contact@horoscop.si</a>;
 function PageEn() {
@@ -263,5 +264,5 @@ function PageSr() {
 }
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  return lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : <PageEn />;
+  return lang === "mk" ? <PageMk /> : lang === "de" ? <PageDe /> : lang === "sr" ? <PageSr /> : lang === "sl" ? <PrivacySl /> : <PageEn />;
 }

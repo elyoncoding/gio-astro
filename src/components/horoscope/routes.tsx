@@ -6,16 +6,16 @@ import { SIGNS, SIGN_GLYPH } from "@/engine/zodiac";
 import { publishedDates, todayIso, isValidIso } from "@/engine/skyday";
 import { reading, horoPath, horoAlternates, bankFor, signFromSlug, ogPath, ogImage, absolute, type HoroLocale } from "@/lib/horoscope";
 import { LOCALE_META } from "@/lib/seo";
+import { servesFolder } from "@/lib/i18n-routes";
 import { breadcrumb, LdJson } from "@/lib/schema";
 import { SectionLinks } from "@/components/nav/SectionLinks";
 import { DailyHoroscope } from "./DailyHoroscope";
-import { PartialLinks } from "@/components/partial/routes";
-import { isPartialLocale } from "@/lib/partial-scope";
 
 /** Each locale owns its own slug folder (/en/horoscope, /mk/dneven-horoskop); other locales 404 there. */
 // Static export refuses an empty list, so the other locale gets one "_" placeholder that renders the 404 page.
-export const signParams = (lang: string, owner: HoroLocale) => lang === owner ? SIGNS.map((s) => ({ sign: bankFor(owner).signSlug[s] })) : [{ sign: "_" }];
-export const dateParams = (lang: string, owner: HoroLocale) => lang === owner ? SIGNS.flatMap((s) => publishedDates().map((date) => ({ sign: bankFor(owner).signSlug[s], date }))) : [{ sign: "_", date: "_" }];
+// A folder two locales share (dnevni-horoskop is sr and sl) lists each locale's own sign slugs.
+export const signParams = (lang: string, owner: HoroLocale) => servesFolder(lang, "horoscope", owner) ? SIGNS.map((s) => ({ sign: bankFor(lang).signSlug[s] })) : [{ sign: "_" }];
+export const dateParams = (lang: string, owner: HoroLocale) => servesFolder(lang, "horoscope", owner) ? SIGNS.flatMap((s) => publishedDates().map((date) => ({ sign: bankFor(lang).signSlug[s], date }))) : [{ sign: "_", date: "_" }];
 
 function meta(lang: string, title: string, description: string, canonical: string, languages: Record<string, string>, images: string[]): Metadata {
   const brand = getContent(lang).site.brand; const og = LOCALE_META[lang as HoroLocale]?.og ?? "en_US";
@@ -41,7 +41,7 @@ export function DayPage({ lang, slug, date }: { lang: string; slug: string; date
 
 export async function hubMeta(lang: string): Promise<Metadata> {
   const U = bankFor(lang).ui; const iso = todayIso(); const d = reading(lang, "aries", iso).dateLabel;
-  return meta(lang, U.hubDateTitle?.(d) ?? `${U.hubSeoTitle ?? U.hubTitle}, ${d}`, U.hubMeta ?? U.hubSub, horoPath(lang), horoAlternates(), [absolute(isPartialLocale(lang) ? ogImage(lang, "aries", iso) : ogPath(lang, "aries", iso, "wide"))]);
+  return meta(lang, U.hubDateTitle?.(d) ?? `${U.hubSeoTitle ?? U.hubTitle}, ${d}`, U.hubMeta ?? U.hubSub, horoPath(lang), horoAlternates(), [absolute(ogPath(lang, "aries", iso, "wide"))]);
 }
 export function HubPage({ lang }: { lang: string }) {
   const U = bankFor(lang).ui; const c = getContent(lang); const iso = todayIso();
@@ -63,7 +63,7 @@ export function HubPage({ lang }: { lang: string }) {
             </Link>
           </li>); })}
       </ul>
-      {isPartialLocale(lang) ? <PartialLinks lang={lang} /> : <SectionLinks lang={lang} skip="/horoscope/" className="mt-10" />}
+      <SectionLinks lang={lang} skip="/horoscope/" className="mt-10" />
     </div>
   );
 }

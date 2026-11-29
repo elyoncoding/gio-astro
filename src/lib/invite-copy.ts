@@ -1,6 +1,7 @@
-/** Copy for the "Your sky today" share card and friend invites (kept self-contained: EN + native MK + DE + SR). */
+/** Copy for the "Your sky today" share card and friend invites (EN + native MK + DE + SR, and SL from content/sl/inline-shared). */
 import type { Locale } from "@/content";
 import { sLoc } from "@/content/horoscope/sr-cases";
+import { invite as slInvite } from "@/content/sl/inline-shared";
 
 const en = {
   card: {
@@ -177,4 +178,4 @@ const sr: InviteCopy = {
   },
 };
 
-export const inviteCopy = (l: Locale): InviteCopy => ({ en, mk, de, sr })[l] ?? en;
+export const inviteCopy = (l: Locale): InviteCopy => ({ en, mk, de, sr, sl: slInvite })[l] ?? en;

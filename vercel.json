@@ -95,6 +95,22 @@
       "src": "/",
       "has": [
         {
+          "type": "cookie",
+          "key": "lang",
+          "value": "sl"
+        }
+      ],
+      "status": 307,
+      "headers": {
+        "Location": "/sl/",
+        "Cache-Control": "private, no-store",
+        "Vary": "Cookie, X-Vercel-IP-Country"
+      }
+    },
+    {
+      "src": "/",
+      "has": [
+        {
           "type": "header",
           "key": "x-vercel-ip-country",
           "value": "MK"
@@ -237,6 +253,22 @@
     },
     {
       "src": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "SI"
+        }
+      ],
+      "status": 307,
+      "headers": {
+        "Location": "/sl/",
+        "Cache-Control": "private, no-store",
+        "Vary": "Cookie, X-Vercel-IP-Country"
+      }
+    },
+    {
+      "src": "/",
       "status": 307,
       "headers": {
         "Location": "/en/",
@@ -252,7 +284,7 @@
       }
     },
     {
-      "src": "/(en|mk|de|sr)/login/?",
+      "src": "/(en|mk|de|sr|sl)/login/?",
       "status": 308,
       "headers": {
         "Location": "/$1/account/?tab=login"
@@ -266,7 +298,7 @@
       }
     },
     {
-      "src": "/(en|mk|de|sr)/contact/?",
+      "src": "/(en|mk|de|sr|sl)/contact/?",
       "status": 307,
       "headers": {
         "Location": "/$1/privacy/"
@@ -301,6 +333,13 @@
       }
     },
     {
+      "src": "/sl/(premium|upgrade)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/cene/"
+      }
+    },
+    {
       "src": "/en/(ceni|preise|cene)/?",
       "status": 308,
       "headers": {
@@ -329,6 +368,13 @@
       }
     },
     {
+      "src": "/sl/(pricing|ceni|preise)/?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/cene/"
+      }
+    },
+    {
       "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(aries|oven|widder|ovan)(?:/.*)?",
       "status": 308,
       "headers": {
@@ -343,7 +389,7 @@
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(gemini|blizanci|zwillinge)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(gemini|blizanci|zwillinge|dvojcka)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/gemini/"
@@ -357,7 +403,7 @@
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(leo|lav|loewe)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(leo|lav|loewe|lev)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/leo/"
@@ -371,14 +417,14 @@
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(libra|vaga|waage)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(libra|vaga|waage|tehtnica)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/libra/"
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(scorpio|skorpija|skorpion)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(scorpio|skorpija|skorpion|skorpijon)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/scorpio/"
@@ -392,14 +438,14 @@
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac|kozorog)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/capricorn/"
       }
     },
     {
-      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(aquarius|vodolija|wassermann)(?:/.*)?",
+      "src": "/en/(dneven-horoskop|tageshoroskop|dnevni-horoskop)/(aquarius|vodolija|wassermann|vodnar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/horoscope/aquarius/"
@@ -434,7 +480,7 @@
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(gemini|blizanci|zwillinge)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(gemini|blizanci|zwillinge|dvojcka)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/blizanci/"
@@ -448,7 +494,7 @@
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(leo|lav|loewe)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(leo|lav|loewe|lev)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/lav/"
@@ -462,14 +508,14 @@
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(libra|vaga|waage)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(libra|vaga|waage|tehtnica)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/vaga/"
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(scorpio|skorpija|skorpion)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(scorpio|skorpija|skorpion|skorpijon)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/skorpija/"
@@ -483,14 +529,14 @@
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac|kozorog)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/jarec/"
       }
     },
     {
-      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(aquarius|vodolija|wassermann)(?:/.*)?",
+      "src": "/mk/(horoscope|tageshoroskop|dnevni-horoskop)/(aquarius|vodolija|wassermann|vodnar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/dneven-horoskop/vodolija/"
@@ -525,7 +571,7 @@
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(gemini|blizanci|zwillinge)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(gemini|blizanci|zwillinge|dvojcka)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/zwillinge/"
@@ -539,7 +585,7 @@
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(leo|lav|loewe)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(leo|lav|loewe|lev)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/loewe/"
@@ -553,14 +599,14 @@
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(libra|vaga|waage)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(libra|vaga|waage|tehtnica)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/waage/"
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(scorpio|skorpija|skorpion)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(scorpio|skorpija|skorpion|skorpijon)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/skorpion/"
@@ -574,14 +620,14 @@
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(capricorn|jarec|steinbock|jarac|kozorog)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/steinbock/"
       }
     },
     {
-      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(aquarius|vodolija|wassermann)(?:/.*)?",
+      "src": "/de/(horoscope|dneven-horoskop|dnevni-horoskop)/(aquarius|vodolija|wassermann|vodnar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/tageshoroskop/wassermann/"
@@ -616,7 +662,7 @@
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(gemini|blizanci|zwillinge)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(gemini|blizanci|zwillinge|dvojcka)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/blizanci/"
@@ -630,7 +676,7 @@
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(leo|lav|loewe)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(leo|lav|loewe|lev)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/lav/"
@@ -644,14 +690,14 @@
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(libra|vaga|waage)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(libra|vaga|waage|tehtnica)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/vaga/"
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(scorpio|skorpija|skorpion)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(scorpio|skorpija|skorpion|skorpijon)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/skorpija/"
@@ -665,14 +711,14 @@
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(capricorn|jarec|steinbock|jarac)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(capricorn|jarec|steinbock|jarac|kozorog)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/jarac/"
       }
     },
     {
-      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(aquarius|vodolija|wassermann)(?:/.*)?",
+      "src": "/sr/(horoscope|dneven-horoskop|tageshoroskop)/(aquarius|vodolija|wassermann|vodnar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/vodolija/"
@@ -690,6 +736,97 @@
       "status": 308,
       "headers": {
         "Location": "/sr/dnevni-horoskop/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(aries|oven|widder|ovan)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/oven/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(taurus|bik|stier)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/bik/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(gemini|blizanci|zwillinge|dvojcka)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/dvojcka/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(cancer|rak|krebs)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/rak/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(leo|lav|loewe|lev)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/lev/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(virgo|devica|jungfrau)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/devica/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(libra|vaga|waage|tehtnica)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/tehtnica/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(scorpio|skorpija|skorpion|skorpijon)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/skorpijon/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(sagittarius|strelec|schuetze|strelac)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/strelec/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(capricorn|jarec|steinbock|jarac|kozorog)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/kozorog/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(aquarius|vodolija|wassermann|vodnar)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/vodnar/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)/(pisces|ribi|fische|ribe)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/ribi/"
+      }
+    },
+    {
+      "src": "/sl/(horoscope|dneven-horoskop|tageshoroskop)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/"
       }
     },
     {
@@ -721,59 +858,80 @@
       }
     },
     {
-      "src": "/en/(horoskopski-znaci|sternzeichen|horoskopski-znakovi)(?:/.*)?",
+      "src": "/sl/(numerology|numerologie)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/numerologija/"
+      }
+    },
+    {
+      "src": "/en/(horoskopski-znaci|sternzeichen|horoskopski-znakovi|zodiakalna-znamenja)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/zodiac-signs/"
       }
     },
     {
-      "src": "/mk/(zodiac-signs|sternzeichen|horoskopski-znakovi)(?:/.*)?",
+      "src": "/mk/(zodiac-signs|sternzeichen|horoskopski-znakovi|zodiakalna-znamenja)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/horoskopski-znaci/"
       }
     },
     {
-      "src": "/de/(zodiac-signs|horoskopski-znaci|horoskopski-znakovi)(?:/.*)?",
+      "src": "/de/(zodiac-signs|horoskopski-znaci|horoskopski-znakovi|zodiakalna-znamenja)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/sternzeichen/"
       }
     },
     {
-      "src": "/sr/(zodiac-signs|horoskopski-znaci|sternzeichen)(?:/.*)?",
+      "src": "/sr/(zodiac-signs|horoskopski-znaci|sternzeichen|zodiakalna-znamenja)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/horoskopski-znakovi/"
       }
     },
     {
-      "src": "/en/(nedelen-horoskop|wochenhoroskop|nedeljni-horoskop)(?:/.*)?",
+      "src": "/sl/(zodiac-signs|horoskopski-znaci|sternzeichen|horoskopski-znakovi)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/zodiakalna-znamenja/"
+      }
+    },
+    {
+      "src": "/en/(nedelen-horoskop|wochenhoroskop|nedeljni-horoskop|tedenski-horoskop)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/weekly-horoscope/"
       }
     },
     {
-      "src": "/mk/(weekly-horoscope|wochenhoroskop|nedeljni-horoskop)(?:/.*)?",
+      "src": "/mk/(weekly-horoscope|wochenhoroskop|nedeljni-horoskop|tedenski-horoskop)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/nedelen-horoskop/"
       }
     },
     {
-      "src": "/de/(weekly-horoscope|nedelen-horoskop|nedeljni-horoskop)(?:/.*)?",
+      "src": "/de/(weekly-horoscope|nedelen-horoskop|nedeljni-horoskop|tedenski-horoskop)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/wochenhoroskop/"
       }
     },
     {
-      "src": "/sr/(weekly-horoscope|nedelen-horoskop|wochenhoroskop)(?:/.*)?",
+      "src": "/sr/(weekly-horoscope|nedelen-horoskop|wochenhoroskop|tedenski-horoskop)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/nedeljni-horoskop/"
+      }
+    },
+    {
+      "src": "/sl/(weekly-horoscope|nedelen-horoskop|wochenhoroskop|nedeljni-horoskop)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/tedenski-horoskop/"
       }
     },
     {
@@ -805,6 +963,13 @@
       }
     },
     {
+      "src": "/sl/(monthly-horoscope|mesecen-horoskop|monatshoroskop)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/mesecni-horoskop/"
+      }
+    },
+    {
       "src": "/en/(horoskop-2027|jahreshoroskop-2027)(?:/.*)?",
       "status": 308,
       "headers": {
@@ -833,31 +998,45 @@
       }
     },
     {
-      "src": "/en/(kompatibilnost-na-znaci|partnerhoroskop|kompatibilnost-znakova)(?:/.*)?",
+      "src": "/sl/(horoscope-2027|jahreshoroskop-2027)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/horoskop-2027/"
+      }
+    },
+    {
+      "src": "/en/(kompatibilnost-na-znaci|partnerhoroskop|kompatibilnost-znakova|zdruzljivost-znamenj)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/zodiac-compatibility/"
       }
     },
     {
-      "src": "/mk/(zodiac-compatibility|partnerhoroskop|kompatibilnost-znakova)(?:/.*)?",
+      "src": "/mk/(zodiac-compatibility|partnerhoroskop|kompatibilnost-znakova|zdruzljivost-znamenj)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/kompatibilnost-na-znaci/"
       }
     },
     {
-      "src": "/de/(zodiac-compatibility|kompatibilnost-na-znaci|kompatibilnost-znakova)(?:/.*)?",
+      "src": "/de/(zodiac-compatibility|kompatibilnost-na-znaci|kompatibilnost-znakova|zdruzljivost-znamenj)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/partnerhoroskop/"
       }
     },
     {
-      "src": "/sr/(zodiac-compatibility|kompatibilnost-na-znaci|partnerhoroskop)(?:/.*)?",
+      "src": "/sr/(zodiac-compatibility|kompatibilnost-na-znaci|partnerhoroskop|zdruzljivost-znamenj)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/kompatibilnost-znakova/"
+      }
+    },
+    {
+      "src": "/sl/(zodiac-compatibility|kompatibilnost-na-znaci|partnerhoroskop|kompatibilnost-znakova)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/zdruzljivost-znamenj/"
       }
     },
     {
@@ -889,87 +1068,115 @@
       }
     },
     {
-      "src": "/en/(mesecev-znak-kalkulator|mondzeichen-berechnen)(?:/.*)?",
+      "src": "/sl/(rising-sign-calculator|aszendent-berechnen|podznak-kalkulator)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/ascendent-kalkulator/"
+      }
+    },
+    {
+      "src": "/en/(mesecev-znak-kalkulator|mondzeichen-berechnen|lunino-znamenje-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/moon-sign-calculator/"
       }
     },
     {
-      "src": "/mk/(moon-sign-calculator|mondzeichen-berechnen)(?:/.*)?",
+      "src": "/mk/(moon-sign-calculator|mondzeichen-berechnen|lunino-znamenje-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/mesecev-znak-kalkulator/"
       }
     },
     {
-      "src": "/de/(moon-sign-calculator|mesecev-znak-kalkulator)(?:/.*)?",
+      "src": "/de/(moon-sign-calculator|mesecev-znak-kalkulator|lunino-znamenje-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/mondzeichen-berechnen/"
       }
     },
     {
-      "src": "/sr/(moon-sign-calculator|mondzeichen-berechnen)(?:/.*)?",
+      "src": "/sr/(moon-sign-calculator|mondzeichen-berechnen|lunino-znamenje-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/mesecev-znak-kalkulator/"
       }
     },
     {
-      "src": "/en/(natalna-karta-kalkulator|geburtshoroskop-berechnen)(?:/.*)?",
+      "src": "/sl/(moon-sign-calculator|mesecev-znak-kalkulator|mondzeichen-berechnen)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/lunino-znamenje-kalkulator/"
+      }
+    },
+    {
+      "src": "/en/(natalna-karta-kalkulator|geburtshoroskop-berechnen|rojstna-karta-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/birth-chart-calculator/"
       }
     },
     {
-      "src": "/mk/(birth-chart-calculator|geburtshoroskop-berechnen)(?:/.*)?",
+      "src": "/mk/(birth-chart-calculator|geburtshoroskop-berechnen|rojstna-karta-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/natalna-karta-kalkulator/"
       }
     },
     {
-      "src": "/de/(birth-chart-calculator|natalna-karta-kalkulator)(?:/.*)?",
+      "src": "/de/(birth-chart-calculator|natalna-karta-kalkulator|rojstna-karta-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/geburtshoroskop-berechnen/"
       }
     },
     {
-      "src": "/sr/(birth-chart-calculator|geburtshoroskop-berechnen)(?:/.*)?",
+      "src": "/sr/(birth-chart-calculator|geburtshoroskop-berechnen|rojstna-karta-kalkulator)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/natalna-karta-kalkulator/"
       }
     },
     {
-      "src": "/en/(mesecev-kalendar|mondkalender)(?:/.*)?",
+      "src": "/sl/(birth-chart-calculator|natalna-karta-kalkulator|geburtshoroskop-berechnen)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/rojstna-karta-kalkulator/"
+      }
+    },
+    {
+      "src": "/en/(mesecev-kalendar|mondkalender|lunin-koledar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/en/moon-calendar/"
       }
     },
     {
-      "src": "/mk/(moon-calendar|mondkalender)(?:/.*)?",
+      "src": "/mk/(moon-calendar|mondkalender|lunin-koledar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/mk/mesecev-kalendar/"
       }
     },
     {
-      "src": "/de/(moon-calendar|mesecev-kalendar)(?:/.*)?",
+      "src": "/de/(moon-calendar|mesecev-kalendar|lunin-koledar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/de/mondkalender/"
       }
     },
     {
-      "src": "/sr/(moon-calendar|mondkalender)(?:/.*)?",
+      "src": "/sr/(moon-calendar|mondkalender|lunin-koledar)(?:/.*)?",
       "status": 308,
       "headers": {
         "Location": "/sr/mesecev-kalendar/"
+      }
+    },
+    {
+      "src": "/sl/(moon-calendar|mesecev-kalendar|mondkalender)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/lunin-koledar/"
       }
     },
     {
@@ -1001,6 +1208,13 @@
       }
     },
     {
+      "src": "/sl/(mercury-retrograde|retrograden-merkur|merkur-ruecklaeufig)(?:/.*)?",
+      "status": 308,
+      "headers": {
+        "Location": "/sl/retrogradni-merkur/"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {
@@ -1008,7 +1222,7 @@
       "dest": "/en/invite/"
     },
     {
-      "src": "/(en|mk|de|sr)/invite/[a-zA-Z0-9]{8}/?",
+      "src": "/(en|mk|de|sr|sl)/invite/[a-zA-Z0-9]{8}/?",
       "dest": "/$1/invite/"
     },
     {
@@ -1037,6 +1251,13 @@
       "status": 307,
       "headers": {
         "Location": "/sr/dnevni-horoskop/$1/"
+      }
+    },
+    {
+      "src": "/sl/dnevni-horoskop/([a-z]+)/\\d{4}-\\d{2}-\\d{2}/?",
+      "status": 307,
+      "headers": {
+        "Location": "/sl/dnevni-horoskop/$1/"
       }
     }
   ]
