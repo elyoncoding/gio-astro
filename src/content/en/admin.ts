@@ -1,7 +1,7 @@
 /** Admin control panel + feedback button strings. */
 export const admin = {
   title: "Control panel", sub: "Testers, invites, switches, numbers and feedback in one place.",
-  tabs: { testers: "Testers", invites: "Invites", leads: "Leads", switches: "Switches", stats: "Stats", feedback: "Feedback" } as Record<string, string>,
+  tabs: { overview: "Overview", testers: "Testers", invites: "Invites", leads: "Leads", switches: "Switches", stats: "Stats", feedback: "Feedback" } as Record<string, string>,
   // Leads
   leads: {
     count: (shown: number, total: number) => `${shown} of ${total}`,
@@ -35,6 +35,7 @@ export const admin = {
   // Stats
   range: (d: number) => `Last ${d} days`,
   stat: { visits: "Visits", visits_7d: "Visits, last 7 days", visits_today: "Visits today", signed_in_visitors: "Signed-in visitors", quizzes_done: "Quizzes completed", quizzes_saved: "Quiz results saved to accounts", compat_reports: "Compatibility reports", bond_checks: "Bond Checks", shared_cards: "Cards shared", testers: "Accounts", invites: "Invites", invites_used: "Invites used", waitlist: "On the waitlist", feedback_open: "Open feedback", friend_invites_sent: "Friend invites sent", friend_invites_accepted: "Friend invites accepted" } as Record<string, string>,
+  ov: { visits: "Visits", leads: "New leads", leadsAll: (all: number, ok: number) => `${all} in total · ${ok} confirmed for email`, conversion: "Lead form conversion, %", conversionHint: (s: number, v: number) => `${s} sent of ${v} who saw the form`, quizzes: "Tests completed", shares: "Shares", visitsPerDay: "Visits per day", sources: "Where visitors come from", languages: "Languages", sections: "Sections", devices: "Devices", pages: "Landing pages (dates folded into *)", leadSources: "Leads by test", leadLangs: "Leads by language", shareVia: "Shares by channel", note: "Visits count once per browser tab, without cookies. Search bots are left out from 29 Nov 2026; sources and devices are recorded from that day, older visits show as unknown.", gsc: "Google Search", gscOff: "Search Console is not connected yet.", gscHow: "Add the GSC_SERVICE_ACCOUNT secret in Supabase and give that service account access to the horoscop.si property in Search Console.", gscErr: "Search Console did not answer", gscLag: "Google reports with about 3 days delay", clicks: "Clicks", impressions: "Impressions", position: "Average position", clicksPerDay: "Clicks from Google per day", imprPerDay: "Impressions in Google per day", queries: "Top searches", gscPages: "Top pages in Google", countries: "Countries" },
   byQuiz: "Completed per quiz",
   statsNote: "Visits are counted once per browser tab session, with no cookies and no tracking across sites.",
   // Feedback inbox

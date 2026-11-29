@@ -474,6 +474,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_overview: { Args: { days?: number }; Returns: Json }
       admin_stats: { Args: { days?: number }; Returns: Json }
       admin_testers: {
         Args: never

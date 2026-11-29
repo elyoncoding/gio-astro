@@ -3,7 +3,7 @@ import type { Admin } from "../en/admin";
 
 export const admin: Admin = {
   title: "Nadzorna plošča", sub: "Preizkuševalci, povabila, stikala, številke in odzivi na enem mestu.",
-  tabs: { testers: "Preizkuševalci", invites: "Povabila", leads: "Stiki", switches: "Stikala", stats: "Statistika", feedback: "Odzivi" },
+  tabs: { overview: "Pregled", testers: "Preizkuševalci", invites: "Povabila", leads: "Stiki", switches: "Stikala", stats: "Statistika", feedback: "Odzivi" },
   leads: {
     count: (shown: number, total: number) => `${shown} od ${total}`,
     search: "Išči po imenu, e-pošti, jeziku ali testu", csv: "Izvozi CSV", more: (n: number) => `Prikazanih je prvih ${n}. Išči, da zožiš izbor, ali izvozi celoten seznam.`,
@@ -32,6 +32,7 @@ export const admin: Admin = {
   saved: "Shranjeno", changedBy: (d: string) => `spremenjeno ${d}`,
   range: (d: number) => `Zadnjih ${d} dni`,
   stat: { visits: "Obiski", visits_7d: "Obiski, zadnjih 7 dni", visits_today: "Obiski danes", signed_in_visitors: "Prijavljeni obiskovalci", quizzes_done: "Rešeni testi", quizzes_saved: "Rezultati, shranjeni v računih", compat_reports: "Poročila o združljivosti", bond_checks: "Preverbe odnosa", shared_cards: "Deljene kartice", testers: "Računi", invites: "Povabila", invites_used: "Porabljena povabila", waitlist: "Na čakalnem seznamu", feedback_open: "Odprti odzivi", friend_invites_sent: "Poslana povabila prijateljem", friend_invites_accepted: "Sprejeta povabila prijateljev" },
+  ov: { visits: "Obiski", leads: "Novi stiki", leadsAll: (all: number, ok: number) => `${all} skupaj · ${ok} potrjenih za e-pošto`, conversion: "Konverzija obrazca, %", conversionHint: (s: number, v: number) => `${s} poslanih od ${v}, ki so videli obrazec`, quizzes: "Rešeni testi", shares: "Deljenja", visitsPerDay: "Obiski na dan", sources: "Od kod prihajajo obiskovalci", languages: "Jeziki", sections: "Deli strani", devices: "Naprave", pages: "Vstopne strani (datumi združeni v *)", leadSources: "Stiki po testu", leadLangs: "Stiki po jeziku", shareVia: "Deljenja po kanalu", note: "Obiski se štejejo enkrat na zavihek, brez piškotkov. Iskalni roboti so izključeni od 29. 11. 2026; viri in naprave se beležijo od tega dne, starejši obiski so »unknown«.", gsc: "Google iskanje", gscOff: "Search Console še ni povezan.", gscHow: "V Supabase dodaj skrivni ključ GSC_SERVICE_ACCOUNT in temu service accountu daj dostop do horoscop.si v Search Console.", gscErr: "Search Console se ni odzval", gscLag: "Google poroča s približno 3 dnevi zamika", clicks: "Kliki", impressions: "Prikazi", position: "Povprečni položaj", clicksPerDay: "Kliki iz Googla na dan", imprPerDay: "Prikazi v Googlu na dan", queries: "Najpogostejša iskanja", gscPages: "Najboljše strani v Googlu", countries: "Države" },
   byQuiz: "Rešeno po testih",
   statsNote: "Obiski se štejejo enkrat na sejo zavihka v brskalniku, brez piškotkov in brez sledenja po drugih straneh.",
   open: "Odprto", resolved: "Rešeno", all: "Vse", markResolved: "Označi kot rešeno", reopen: "Znova odpri", del: "Izbriši", confirmDelete: "Izbrišemo ta odziv?",

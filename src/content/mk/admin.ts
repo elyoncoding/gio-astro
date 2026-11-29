@@ -2,7 +2,7 @@ import type { Admin } from "../en/admin";
 
 export const admin: Admin = {
   title: "Контролна табла", sub: "Тестери, покани, прекинувачи, бројки и повратни информации на едно место.",
-  tabs: { testers: "Тестери", invites: "Покани", leads: "Контакти", switches: "Прекинувачи", stats: "Статистика", feedback: "Повратни" },
+  tabs: { overview: "Преглед", testers: "Тестери", invites: "Покани", leads: "Контакти", switches: "Прекинувачи", stats: "Статистика", feedback: "Повратни" },
   leads: {
     count: (shown: number, total: number) => `${shown} од ${total}`,
     search: "Барај име, е-пошта, јазик или тест", csv: "Извези CSV", more: (n: number) => `Се прикажуваат првите ${n}. Барај за да ги намалиш, или извези ја целата листа.`,
@@ -31,6 +31,7 @@ export const admin: Admin = {
   saved: "Зачувано", changedBy: (d: string) => `променето ${d}`,
   range: (d: number) => `Последни ${d} дена`,
   stat: { visits: "Посети", visits_7d: "Посети, последни 7 дена", visits_today: "Посети денес", signed_in_visitors: "Најавени посетители", quizzes_done: "Завршени квизови", quizzes_saved: "Резултати зачувани во профили", compat_reports: "Извештаи за компатибилност", bond_checks: "Bond Check", shared_cards: "Споделени картички", testers: "Профили", invites: "Покани", invites_used: "Искористени покани", waitlist: "На листата на чекање", feedback_open: "Отворени повратни", friend_invites_sent: "Испратени покани до пријатели", friend_invites_accepted: "Прифатени покани од пријатели" },
+  ov: { visits: "Посети", leads: "Нови контакти", leadsAll: (all: number, ok: number) => `${all} вкупно · ${ok} потврдени за е-пошта`, conversion: "Конверзија на формата, %", conversionHint: (s: number, v: number) => `${s} пратени од ${v} што ја виделе формата`, quizzes: "Завршени тестови", shares: "Споделувања", visitsPerDay: "Посети по ден", sources: "Од каде доаѓаат посетителите", languages: "Јазици", sections: "Делови од сајтот", devices: "Уреди", pages: "Влезни страници (датумите се споени во *)", leadSources: "Контакти по тест", leadLangs: "Контакти по јазик", shareVia: "Споделувања по канал", note: "Посетите се бројат еднаш по јазиче, без колачиња. Ботовите на пребарувачите се исклучени од 29.11.2026; изворите и уредите се бележат од тој ден, постарите посети се „unknown“.", gsc: "Google пребарување", gscOff: "Search Console уште не е поврзан.", gscHow: "Додај го тајниот клуч GSC_SERVICE_ACCOUNT во Supabase и дај му пристап на тој service account до horoscop.si во Search Console.", gscErr: "Search Console не одговори", gscLag: "Google ги дава податоците со околу 3 дена задоцнување", clicks: "Кликови", impressions: "Прикажувања", position: "Просечна позиција", clicksPerDay: "Кликови од Google по ден", imprPerDay: "Прикажувања во Google по ден", queries: "Најчести пребарувања", gscPages: "Најдобри страници во Google", countries: "Земји" },
   byQuiz: "Завршени по квиз",
   statsNote: "Посетите се бројат еднаш по сесија во јазиче на прелистувачот, без колачиња и без следење низ други сајтови.",
   open: "Отворени", resolved: "Решени", all: "Сите", markResolved: "Означи како решено", reopen: "Отвори повторно", del: "Избриши", confirmDelete: "Да се избрише оваа повратна информација?",
